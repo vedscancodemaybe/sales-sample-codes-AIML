@@ -1,0 +1,4580 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+
+.intro-begin-btn {
+  position: relative;
+}
+
+.intro-button-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 107, 157, 0.95),
+    rgba(255, 107, 157, 0.4),
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Full-screen warp overlay */
+.intro-warp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 350;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Pink blast layer */
+.intro-warp-pink {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 50vmax;
+  height: 50vmax;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 1),
+    rgba(255, 107, 157, 0.9),
+    rgba(255, 107, 157, 0.4),
+    transparent 70%
+  );
+  box-shadow:
+    0 0 60px rgba(255, 255, 255, 0.8),
+    0 0 200px rgba(255, 107, 157, 0.9);
+  mix-blend-mode: screen;
+}
+
+/* Water depth layer */
+.intro-water-layer {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.35), transparent 55%),
+    radial-gradient(circle at 80% 100%, rgba(45, 212, 191, 0.25), transparent 55%),
+    radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.95), #020617);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: blur(1px);
+  mix-blend-mode: normal;
+}
+
+/* Rising bubbles */
+.intro-water-bubbles {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.intro-bubble {
+  position: absolute;
+  bottom: -10vh;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 222, 255, 0.9);
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(248, 250, 252, 0.9),
+    rgba(56, 189, 248, 0.2),
+    transparent 70%
+  );
+  box-shadow:
+    0 0 10px rgba(56, 189, 248, 0.7),
+    0 0 25px rgba(15, 23, 42, 0.9);
+  opacity: 0;
+}
+/* Center everything perfectly on the intro page */
+.intro-cinematic {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;       /* vertical center */
+  align-items: center;           /* horizontal center */
+  text-align: center;            /* center text */
+  position: relative;
+  padding: 2rem;
+}
+.intro-label {
+  font-size: 1rem;
+  letter-spacing: 0.45em;
+  opacity: 0.6;
+}
+.intro-heading-main {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 6rem); /* bigger */
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+.intro-heading-sub {
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  font-style: italic;
+  line-height: 1.1;
+  margin-top: 0.5rem;
+}
+.intro-stage1-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.3;
+  margin-bottom: 2rem;
+}
+.intro-stage1-sub {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  opacity: 0.85;
+}
+.intro-stage2-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 3rem;
+}
+/* ============================================================================
+   PHASE ONE – TWO DIFFERENT WORLDS
+   Garden (soft pastels) vs City (warm sunset) with cinematic effects
+   ============================================================================ */
+
+   .phase1-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 8vh 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  /* ============================================================================
+     SPLIT BACKGROUND
+     ============================================================================ */
+  .phase1-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    z-index: var(--z-background);
+  }
+  
+  .phase1-side {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+  }
+  
+  /* ============================================================================
+     GARDEN SIDE (LEFT) - Soft, warm, peaceful pastels
+     ============================================================================ */
+    .phase1-side-garden {
+    background:
+      radial-gradient(circle at 10% 0%, rgba(253, 224, 71, 0.45), transparent 55%),
+      radial-gradient(circle at 0% 60%, rgba(248, 113, 113, 0.35), transparent 55%),
+      radial-gradient(circle at 55% 100%, rgba(22, 163, 74, 0.7), transparent 60%),
+      linear-gradient(135deg, #022c22 0%, #065f46 40%, #0f172a 100%);
+  }
+    
+  
+  .phase1-garden-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(234, 179, 8, 0.35), transparent 65%),
+      linear-gradient(180deg, rgba(244, 114, 182, 0.22), transparent 60%);
+    mix-blend-mode: soft-light;
+  }  
+  
+  .phase1-garden-glow {
+    position: absolute;
+    top: 18%;
+    left: 15%;
+    width: 50%;
+    height: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(251, 191, 36, 0.6),
+      rgba(249, 250, 229, 0.3),
+      transparent 65%
+    );
+    filter: blur(60px);
+    opacity: 0.6;
+  }
+  
+  .phase1-garden-texture {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(220, 252, 231, 0.7) 1.5px, transparent 1.5px),
+      radial-gradient(circle at 80% 70%, rgba(254, 252, 232, 0.7) 1.5px, transparent 1.5px);
+    background-size: 50px 50px;
+    opacity: 0.4;
+  }
+  
+  /* Garden Leaves */
+  .phase1-leaf {
+    position: absolute;
+    background: radial-gradient(
+      circle at 35% 35%,
+      rgba(134, 239, 172, 0.85),
+      rgba(74, 222, 128, 0.7)
+    );
+    border-radius: 50% 0 50% 0;
+    filter: blur(0.8px);
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(74, 222, 128, 0.3);
+  }
+  
+  /* ============================================================================
+     CITY SIDE (RIGHT) - Warm sunset, not harsh dark
+     ============================================================================ */
+    .phase1-side-city {
+    background:
+      radial-gradient(circle at 90% 0%, rgba(56, 189, 248, 0.45), transparent 55%),
+      radial-gradient(circle at 65% 90%, rgba(251, 146, 60, 0.55), transparent 60%),
+      linear-gradient(225deg, #020617 0%, #0b1120 35%, #1e3a8a 100%);
+  }
+    
+  
+  .phase1-city-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(210deg, rgba(59, 130, 246, 0.45), transparent 60%),
+      linear-gradient(0deg, rgba(15, 23, 42, 0.55), transparent 55%);
+    mix-blend-mode: soft-light;
+  }
+  
+  
+  .phase1-city-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+    background-size: 65px 65px;
+    opacity: 0.4;
+  }
+  
+  .phase1-city-silhouette {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 35%;
+    background: linear-gradient(to top, rgba(30, 58, 138, 0.4), transparent);
+    overflow: hidden;
+  }
+  
+  .phase1-building {
+    position: absolute;
+    bottom: 0;
+    width: 38px;
+    background: linear-gradient(
+      to top,
+      rgba(30, 64, 175, 0.6),
+      rgba(59, 130, 246, 0.5),
+      rgba(186, 230, 253, 0.7)
+    );
+    border-radius: 8px 8px 0 0;
+    border-top: 2px solid rgba(186, 230, 253, 0.8);
+    box-shadow: 
+      0 -4px 20px rgba(59, 130, 246, 0.3),
+      0 8px 30px rgba(30, 58, 138, 0.4);
+  }
+  
+  /* City Lights */
+  .phase1-city-light {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(251, 191, 36, 0.9);
+    box-shadow:
+      0 0 12px rgba(251, 191, 36, 0.8),
+      0 0 20px rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+  }
+  
+  /* ============================================================================
+     CENTER DIVIDER
+     ============================================================================ */
+  .phase1-divider {
+    position: absolute;
+    top: 8vh;
+    bottom: 8vh;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(203, 213, 225, 0.7),
+      rgba(148, 163, 184, 0.9),
+      rgba(203, 213, 225, 0.7),
+      transparent
+    );
+    z-index: 25;
+    transform-origin: top;
+  }
+  
+  .phase1-divider-orb {
+    position: absolute;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 1),
+      rgba(251, 113, 133, 0.3)
+    );
+    box-shadow:
+      0 0 20px rgba(255, 255, 255, 1),
+      0 0 40px rgba(251, 113, 133, 0.7),
+      0 0 60px rgba(251, 113, 133, 0.5);
+  }
+  
+  /* ============================================================================
+     FLOATING POLAROID PHOTOS
+     ============================================================================ */
+  .phase1-photo {
+    position: absolute;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  
+  .phase1-photo-frame {
+    background: linear-gradient(135deg, #ffffff, #f8fafc);
+    border-radius: 12px;
+    padding: 0.7rem;
+    box-shadow:
+      0 20px 50px rgba(15, 23, 42, 0.35),
+      0 8px 20px rgba(15, 23, 42, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    width: 160px;
+  }
+  
+  .phase1-photo-img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+  }
+  
+  .phase1-photo-caption {
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+  
+  .phase1-photo-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: rgba(15, 23, 42, 0.95);
+    margin-bottom: 0.2rem;
+  }
+  
+  .phase1-photo-note {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-style: italic;
+    color: rgba(15, 23, 42, 0.6);
+  }
+  
+  /* ============================================================================
+     CONTENT SECTION
+     ============================================================================ */
+  .phase1-content {
+    position: relative;
+    z-index: var(--z-content);
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .phase1-card {
+    margin-top: 2rem;
+    padding: 2.5rem 3rem;
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.22), transparent 65%),
+      rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(148, 163, 184, 0.6);
+    box-shadow:
+      0 22px 70px rgba(15, 23, 42, 0.9),
+      0 0 40px rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+  }
+  
+  
+  .phase1-quote {
+    margin-top: 2.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+    font-style: italic;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.6;
+    text-shadow: 
+      0 2px 20px rgba(255, 107, 157, 0.4),
+      0 4px 8px rgba(0, 0, 0, 0.3);
+  }
+  
+  .phase1-quote em {
+    color: var(--color-accent-primary);
+    font-weight: 500;
+  }
+  
+  /* ============================================================================
+     TRANSITION BUTTON
+     ============================================================================ */
+  .phase1-next-btn {
+    margin-top: 3rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 2.5rem;
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.2), rgba(139, 195, 74, 0.15));
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 8px 24px rgba(255, 107, 157, 0.3),
+      0 4px 12px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  
+  .phase1-next-btn:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow:
+      0 12px 40px rgba(255, 107, 157, 0.4),
+      0 6px 20px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  .phase1-next-btn:active {
+    transform: translateY(0);
+  }
+  
+  .phase1-next-btn-glow {
+    position: absolute;
+    inset: -20px;
+    background: radial-gradient(circle, rgba(255, 107, 157, 0.4), transparent 70%);
+    filter: blur(20px);
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+  
+  /* ============================================================================
+     RESPONSIVE DESIGN
+     ============================================================================ */
+  @media (max-width: 1200px) {
+    .phase1-wrapper {
+      padding: 7vh 5vw;
+    }
+  
+    .phase1-photo-frame {
+      width: 140px;
+    }
+  
+    .phase1-photo-img {
+      height: 160px;
+    }
+  }
+  
+  @media (max-width: 900px) {
+    .phase1-wrapper {
+      padding: 6vh 4vw;
+    }
+  
+    .phase1-card {
+      padding: 2rem 2.2rem;
+    }
+  
+    .phase1-photo-frame {
+      width: 120px;
+    }
+  
+    .phase1-photo-img {
+      height: 140px;
+    }
+  
+    .phase1-divider {
+      top: 5vh;
+      bottom: 5vh;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .phase1-wrapper {
+      padding: 5vh 5vw;
+    }
+  
+    .phase1-card {
+      padding: 1.5rem 1.8rem;
+    }
+  
+    .phase1-photo {
+      display: none;
+    }
+  
+    .phase1-next-btn {
+      padding: 1rem 2rem;
+      font-size: 0.85rem;
+    }
+  
+    .phase1-bg {
+      flex-direction: column;
+    }
+  
+    .phase1-divider {
+      display: none;
+    }
+  }
+/* ============================================================================
+   PHASE TWO – HEARTBEAT SYNCHRONIZED (Sunset Pulse, right-aligned)
+   ============================================================================ */
+
+   .phase2-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 8vh 6vw 10vh;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    overflow: hidden;
+  }
+  
+  .phase2-bg {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-background);
+    overflow: hidden;
+  }
+  
+  /* Sunset Pulse Gradient */
+  .phase2-bg-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(254, 215, 170, 0.9), transparent 55%),
+      radial-gradient(circle at 85% 80%, rgba(248, 113, 133, 0.85), transparent 60%),
+      linear-gradient(135deg, #020617 0%, #111827 40%, #4c1d95 85%, #7c2d12 100%);
+  }
+  
+  /* Left soft glow */
+  .phase2-bg-glow-left {
+    position: absolute;
+    left: -10%;
+    top: 20%;
+    width: 40vmax;
+    height: 40vmax;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(254, 243, 199, 0.85), transparent 70%);
+    filter: blur(40px);
+    opacity: 0.8;
+  }
+  
+  /* Right neon glow */
+  .phase2-bg-glow-right {
+    position: absolute;
+    right: -10%;
+    bottom: -5%;
+    width: 50vmax;
+    height: 50vmax;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(248, 113, 133, 0.9), transparent 65%);
+    filter: blur(55px);
+    opacity: 0.85;
+  }
+  
+  /* cyber grid */
+  .phase2-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+    background-size: 80px 80px;
+    opacity: 0.18;
+    mix-blend-mode: soft-light;
+  }
+  
+  /* drifting petals background */
+  .phase2-petal {
+    position: absolute;
+    border-radius: 60% 40% 60% 40%;
+    background: radial-gradient(ellipse at center, #fed7e2, #fb7185 60%, transparent);
+    filter: blur(1.5px);
+    pointer-events: none;
+  }
+  
+  /* ---------------- LAYOUT ---------------- */
+  
+  .phase2-layout {
+    position: relative;
+    width: min(1160px, 100%);
+    margin-left: auto;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 3rem;
+    z-index: var(--z-content);
+  }
+  
+  /* Visual cluster (heart + photos) */
+  .phase2-visual {
+    position: relative;
+    width: 40%;
+    min-width: 260px;
+    max-width: 360px;
+    aspect-ratio: 1 / 1;
+  }
+  
+  /* heart core */
+  .phase2-heart-core {
+    position: absolute;
+    inset: 16%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.96), transparent 55%),
+      radial-gradient(circle, rgba(248, 113, 133, 0.95), rgba(234, 88, 12, 0.9));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: blur(10px);
+  }
+  
+  .phase2-heart-core-inner {
+    font-size: 2.1rem;
+    text-shadow:
+      0 0 25px rgba(255, 255, 255, 0.9),
+      0 0 45px rgba(248, 113, 133, 1);
+  }
+  
+  /* orbit ring */
+  .phase2-orbit-ring {
+    position: absolute;
+    inset: 4%;
+    border-radius: 50%;
+    border: 1px solid rgba(248, 250, 252, 0.25);
+    box-shadow:
+      0 0 28px rgba(248, 250, 252, 0.4),
+      0 0 60px rgba(248, 113, 133, 0.4);
+  }
+  
+  /* orbiting photos container */
+  .phase2-photo-orbit {
+    position: absolute;
+    inset: -4%;
+  }
+  
+  /* each photo position */
+  .phase2-photo {
+    position: absolute;
+  }
+  
+  .phase2-photo-a {
+    width: 62%;
+    left: -18%;
+    bottom: -6%;
+  }
+  
+  .phase2-photo-b {
+    width: 52%;
+    right: -14%;
+    top: 6%;
+  }
+  
+  .phase2-photo-c {
+    width: 46%;
+    left: 10%;
+    top: -16%;
+  }
+  
+  /* ---------------- CONTENT (Right-Aligned) ---------------- */
+  
+  .phase2-content {
+    max-width: 520px;
+    margin-left: auto;
+    text-align: right;
+  }
+  
+  .phase2-subheading,
+  .phase2-heading,
+  .phase2-text,
+  .phase2-quote {
+    text-align: right;
+  }
+  
+  .phase2-heading span {
+    display: block;
+    background: linear-gradient(135deg, #fed7aa, #fb7185);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  /* glass card */
+  .phase2-card {
+    margin-top: 2rem;
+    padding: 2.1rem 2.4rem;
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(248, 250, 252, 0.3), transparent 55%),
+      rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(248, 250, 252, 0.2);
+    box-shadow:
+      0 22px 60px rgba(15, 23, 42, 0.9),
+      0 0 40px rgba(248, 113, 133, 0.35);
+    backdrop-filter: blur(26px);
+  }
+  
+  /* heartbeat button */
+  .phase2-heart-btn {
+    margin-top: 1.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.9rem;
+    padding: 0.9rem 1.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(254, 226, 226, 0.9);
+    background: linear-gradient(
+      120deg,
+      rgba(248, 113, 133, 0.2),
+      rgba(251, 113, 133, 0.45)
+    );
+    color: #fee2e2;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow:
+      0 14px 36px rgba(248, 113, 133, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  
+  .phase2-heart-pulse-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #fecaca;
+    box-shadow:
+      0 0 18px rgba(252, 165, 165, 1),
+      0 0 36px rgba(248, 113, 133, 1);
+  }
+  
+  /* quote */
+  .phase2-quote {
+    margin-top: 2.3rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2.2vw, 1.7rem);
+    color: rgba(248, 250, 252, 0.96);
+    line-height: 1.7;
+  }
+  
+  /* continue button */
+  .phase2-continue-btn {
+    margin-top: 2.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.7rem;
+    padding: 0.85rem 1.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.95);
+    background: linear-gradient(
+      135deg,
+      rgba(15, 23, 42, 0.6),
+      rgba(59, 130, 246, 0.95)
+    );
+    color: #e5e7eb;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow:
+      0 12px 32px rgba(15, 23, 42, 0.95),
+      0 0 26px rgba(59, 130, 246, 0.5);
+  }
+  
+  .phase2-continue-arrow {
+    font-size: 1.1rem;
+  }
+  
+  /* ---------------- HEARTBEAT OVERLAY FX ---------------- */
+  
+  .phase2-heartbeat-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  
+  /* heart core flash */
+  .phase2-heartwave-core {
+    position: absolute;
+    left: 60%;
+    top: 58%;
+    width: 24vmin;
+    height: 24vmin;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, rgba(255, 255, 255, 0.98), transparent 60%),
+      radial-gradient(circle at 30% 30%, rgba(248, 113, 133, 0.9), transparent 70%);
+    box-shadow:
+      0 0 60px rgba(255, 255, 255, 1),
+      0 0 120px rgba(248, 113, 133, 1);
+    transform: translate(-50%, -50%);
+  }
+  
+  /* radial rings */
+  .phase2-heartwave-ring {
+    position: absolute;
+    left: 60%;
+    top: 58%;
+    width: 30vmin;
+    height: 30vmin;
+    border-radius: 50%;
+    border: 2px solid rgba(248, 113, 133, 0.9);
+    box-shadow: 0 0 40px rgba(248, 113, 133, 0.7);
+    transform: translate(-50%, -50%);
+  }
+  
+  /* heartbeat line */
+  .phase2-heartwave-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 22%;
+    height: 3px;
+    background:
+      linear-gradient(90deg, transparent, rgba(248, 113, 133, 0.9), transparent);
+    box-shadow:
+      0 0 30px rgba(248, 113, 133, 0.8),
+      0 0 60px rgba(248, 113, 133, 0.8);
+  }
+  
+  /* ---------------- JOURNEY OVERLAY FX ---------------- */
+  
+  .phase2-journey-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  
+  /* sunset flare */
+  .phase2-journey-flare {
+    position: absolute;
+    right: -10%;
+    top: 10%;
+    width: 60vmax;
+    height: 60vmax;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, rgba(248, 250, 252, 0.95), transparent 55%),
+      radial-gradient(circle at 40% 60%, rgba(251, 146, 60, 0.95), transparent 70%);
+    filter: blur(40px);
+  }
+  
+  /* petal wind */
+  .phase2-journey-petal {
+    position: absolute;
+    border-radius: 60% 40% 60% 40%;
+    background: radial-gradient(ellipse at center, #fed7e2, #fb7185 60%, transparent);
+    filter: blur(1.5px);
+  }
+  
+  /* warp circle */
+  .phase2-journey-warp {
+    position: absolute;
+    left: 60%;
+    top: 60%;
+    width: 30vmin;
+    height: 30vmin;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, rgba(248, 250, 252, 0.9), transparent 65%),
+      radial-gradient(circle at 40% 30%, rgba(251, 146, 60, 0.85), transparent 80%);
+    mix-blend-mode: screen;
+    filter: blur(30px);
+    transform: translate(-50%, -50%);
+  }
+  
+  /* ---------------- RESPONSIVE ---------------- */
+  
+  @media (max-width: 1024px) {
+    .phase2-layout {
+      flex-direction: column-reverse;
+      align-items: flex-end;
+      gap: 2.5rem;
+    }
+  
+    .phase2-visual {
+      width: 60%;
+      max-width: 380px;
+    }
+  
+    .phase2-content {
+      max-width: 100%;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .phase2-wrapper {
+      padding: 7vh 5vw 9vh;
+    }
+  
+    .phase2-layout {
+      align-items: center;
+    }
+  
+    .phase2-visual {
+      width: 70%;
+    }
+  
+    .phase2-content {
+      text-align: center;
+      margin-left: 0;
+    }
+  
+    .phase2-subheading,
+    .phase2-heading,
+    .phase2-text,
+    .phase2-quote {
+      text-align: center;
+    }
+  
+    .phase2-content .phase2-heart-btn,
+    .phase2-content .phase2-continue-btn {
+      justify-content: center;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .phase2-visual {
+      width: 80%;
+    }
+  
+    .phase2-card {
+      padding: 1.7rem 1.7rem;
+    }
+  }
+  
+/* ============================================================
+   ELECTRIC BLOOM TRANSITION
+   ============================================================ */
+   .ebloom-wrapper {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  
+  /* dark base */
+  .ebloom-darken {
+    position: absolute;
+    inset: 0;
+    background: #0a0a0f;
+  }
+  
+  /* petals */
+  .ebloom-petal {
+    position: absolute;
+    background: radial-gradient(ellipse at center, #ff9acb, #ff5fa8 60%, transparent);
+    border-radius: 60% 40% 60% 40%;
+    filter: blur(2px);
+    pointer-events: none;
+  }
+  
+  /* lightning crack */
+  .ebloom-crack {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, #fff, #ff5fa8, transparent);
+    filter: drop-shadow(0 0 12px #ff5fa8);
+    transform-origin: center;
+  }
+  
+  /* beam flash */
+  .ebloom-beam {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, #fff, #ff8ac7 40%, transparent 70%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+  
+  /* warp pull */
+  .ebloom-warp {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.5), transparent 80%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+  /* ============================================================================
+   PHASE THREE – THE STORM
+   Cinematic weather effects with realistic lightning and rain
+   ============================================================================ */
+
+.phase3-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 8vh 6vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ============================================================================
+   BACKGROUND ATMOSPHERE
+   ============================================================================ */
+.phase3-bg {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-background);
+  overflow: hidden;
+}
+
+.phase3-bg-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 15%, rgba(88,28,135,0.4), transparent 50%),
+    radial-gradient(circle at 75% 85%, rgba(30,64,175,0.35), transparent 50%),
+    linear-gradient(180deg, #0f172a 0%, #1e1b4b 40%, #0f172a 100%);
+}
+
+.phase3-bg-clouds {
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(ellipse at 35% 25%, rgba(51,65,85,0.8), transparent 55%),
+    radial-gradient(ellipse at 65% 60%, rgba(30,41,59,0.7), transparent 60%),
+    radial-gradient(ellipse at 80% 30%, rgba(15,23,42,0.85), transparent 65%);
+  filter: blur(35px);
+  opacity: 0.85;
+}
+
+.phase3-bg-rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.phase3-bg-raindrop {
+  position: absolute;
+  width: 1.5px;
+  height: 20vh;
+  background: linear-gradient(
+    to bottom,
+    rgba(148,163,184,0),
+    rgba(148,163,184,0.6),
+    rgba(148,163,184,0.3)
+  );
+  opacity: 0.5;
+  transform: rotate(-12deg);
+}
+
+.phase3-bg-glow {
+  position: absolute;
+  left: 55%;
+  top: 15%;
+  width: 50vmax;
+  height: 50vmax;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(191,219,254,0.3), rgba(139,92,246,0.2), transparent 65%);
+  filter: blur(60px);
+  mix-blend-mode: screen;
+}
+
+/* ============================================================================
+   BROKEN PHOTOS WITH SHATTER EFFECT
+   ============================================================================ */
+.phase3-photo-container {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.phase3-photo {
+  pointer-events: auto;
+  cursor: pointer;
+  filter: drop-shadow(0 25px 50px rgba(0,0,0,0.6));
+}
+
+.phase3-photo-frame {
+  position: relative;
+  background: linear-gradient(145deg, #f8fafc, #e2e8f0);
+  border-radius: 12px;
+  padding: 0.7rem;
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.5),
+    0 8px 25px rgba(0,0,0,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+.phase3-photo-img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  border-radius: 8px;
+  object-fit: cover;
+  filter: grayscale(0.2) contrast(1.1) brightness(0.95);
+  background: linear-gradient(135deg, #1e293b, #334155);
+}
+
+.phase3-photo-crack-overlay {
+  position: absolute;
+  inset: 0.7rem;
+  border-radius: 8px;
+  background-image: 
+    linear-gradient(45deg, transparent 48%, rgba(255,255,255,0.4) 49%, rgba(255,255,255,0.4) 51%, transparent 52%),
+    linear-gradient(135deg, transparent 48%, rgba(255,255,255,0.3) 49%, rgba(255,255,255,0.3) 51%, transparent 52%),
+    linear-gradient(25deg, transparent 48%, rgba(255,255,255,0.2) 49%, rgba(255,255,255,0.2) 51%, transparent 52%);
+  background-size: 80px 80px, 120px 120px, 60px 60px;
+  background-position: 0 0, 40px 40px, 20px 20px;
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.phase3-photo-caption {
+  margin-top: 0.6rem;
+  text-align: center;
+}
+
+.phase3-photo-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: rgba(15,23,42,0.95);
+  margin-bottom: 0.2rem;
+}
+
+.phase3-photo-note {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-style: italic;
+  color: rgba(15,23,42,0.6);
+}
+
+/* ============================================================================
+   CONTENT SECTION
+   ============================================================================ */
+.phase3-content {
+  position: relative;
+  z-index: var(--z-content);
+  max-width: 700px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.phase3-heading span {
+  background: linear-gradient(135deg, #f97316, #fb7185, #c026d3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(249,115,22,0.3));
+}
+
+.phase3-card {
+  margin-top: 2rem;
+  padding: 2.5rem 3rem;
+  border-radius: 24px;
+  background:
+    linear-gradient(135deg, rgba(139,92,246,0.15), rgba(59,130,246,0.1)),
+    rgba(15,23,42,0.85);
+  border: 1px solid rgba(139,92,246,0.3);
+  box-shadow:
+    0 25px 70px rgba(0,0,0,0.7),
+    0 10px 30px rgba(139,92,246,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
+
+.phase3-quote {
+  margin-top: 2.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+  font-style: italic;
+  color: rgba(248,250,252,0.95);
+  line-height: 1.7;
+  text-shadow: 0 2px 20px rgba(139,92,246,0.4);
+}
+
+.phase3-quote em {
+  color: rgba(196,181,253,1);
+  font-weight: 500;
+}
+
+/* ============================================================================
+   STORM BUTTON - Interactive & Cinematic
+   ============================================================================ */
+.phase3-storm-btn {
+  margin-top: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 2.5rem;
+  border-radius: 999px;
+  border: 2px solid rgba(139,92,246,0.5);
+  background:
+    linear-gradient(135deg, rgba(139,92,246,0.25), rgba(59,130,246,0.15)),
+    rgba(15,23,42,0.8);
+  color: #e5e7eb;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 15px 40px rgba(139,92,246,0.3),
+    0 5px 15px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.phase3-storm-btn::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgba(139,92,246,0.4),
+    transparent 40%,
+    transparent 60%,
+    rgba(59,130,246,0.4),
+    transparent
+  );
+  opacity: 0;
+  animation: phase3-btn-spin 3s linear infinite;
+}
+
+.phase3-storm-btn:hover::before {
+  opacity: 1;
+}
+
+.phase3-storm-btn:hover {
+  border-color: rgba(139,92,246,0.8);
+  transform: translateY(-2px);
+}
+
+.phase3-storm-btn:active {
+  transform: translateY(0);
+}
+
+@keyframes phase3-btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+.phase3-storm-icon {
+  font-size: 1.5rem;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 10px rgba(251,146,60,0.6));
+}
+
+.phase3-storm-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================================
+   FULL-SCREEN STORM OVERLAY
+   ============================================================================ */
+.phase3-storm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.phase3-storm-dark {
+  position: absolute;
+  inset: 0;
+}
+
+.phase3-storm-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    rgba(255,255,255,0.9) 0%,
+    rgba(191,219,254,0.6) 30%,
+    transparent 60%
+  );
+  mix-blend-mode: screen;
+  filter: blur(15px);
+}
+
+.phase3-storm-main-bolt {
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 100%;
+  filter: drop-shadow(0 0 20px rgba(255,255,255,1)) drop-shadow(0 0 40px rgba(191,219,254,1));
+  transform-origin: top;
+}
+
+.phase3-secondary-bolt {
+  position: absolute;
+  width: 5px;
+  height: 40vh;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.8));
+}
+
+/* ============================================================================
+   TRIPLE-LAYER RAIN SYSTEM
+   ============================================================================ */
+.phase3-rain-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.phase3-raindrop {
+  position: absolute;
+  top: -10%;
+  width: 2px;
+  transform: rotate(-14deg);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.phase3-raindrop-front {
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.9), rgba(220,235,255,0.5));
+  opacity: 0.85;
+  animation-name: phase3-rain-front;
+  animation-duration: 0.6s;
+  filter: blur(0.3px);
+}
+
+.phase3-raindrop-mid {
+  background: linear-gradient(to bottom, transparent, rgba(209,213,219,0.75), rgba(191,219,254,0.4));
+  opacity: 0.7;
+  animation-name: phase3-rain-mid;
+  animation-duration: 1s;
+  filter: blur(0.5px);
+}
+
+.phase3-raindrop-back {
+  background: linear-gradient(to bottom, transparent, rgba(156,163,175,0.5), rgba(148,163,184,0.3));
+  opacity: 0.5;
+  animation-name: phase3-rain-back;
+  animation-duration: 1.8s;
+  filter: blur(1px);
+}
+
+@keyframes phase3-rain-front {
+  from { transform: translateY(-120%) rotate(-14deg); }
+  to { transform: translateY(120vh) rotate(-14deg); }
+}
+
+@keyframes phase3-rain-mid {
+  from { transform: translateY(-120%) rotate(-14deg); }
+  to { transform: translateY(120vh) rotate(-14deg); }
+}
+
+@keyframes phase3-rain-back {
+  from { transform: translateY(-120%) rotate(-14deg); }
+  to { transform: translateY(120vh) rotate(-14deg); }
+}
+
+/* ============================================================================
+   FOG LAYERS
+   ============================================================================ */
+.phase3-fog {
+  position: absolute;
+  height: 100%;
+  width: 150%;
+  filter: blur(80px);
+  mix-blend-mode: screen;
+}
+
+.phase3-fog-1 {
+  top: 20%;
+  left: -25%;
+  background: radial-gradient(ellipse, rgba(139,92,246,0.25), transparent 60%);
+}
+
+.phase3-fog-2 {
+  bottom: 15%;
+  right: -25%;
+  background: radial-gradient(ellipse, rgba(59,130,246,0.2), transparent 60%);
+}
+
+/* ============================================================================
+   RAIN SPLASH EFFECTS
+   ============================================================================ */
+.phase3-rain-splash {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 5vh;
+}
+
+.phase3-splash-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, rgba(255,255,255,0.8), transparent);
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+/* ============================================================================
+   HEALING BLOOM TRANSITION
+   ============================================================================ */
+.phase3-storm-bloom {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40vmin;
+  height: 40vmin;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255,255,255,0.9) 0%, transparent 50%),
+    radial-gradient(circle at 40% 30%, rgba(251,191,36,0.7), transparent 60%),
+    radial-gradient(circle at 60% 70%, rgba(251,113,133,0.7), transparent 60%);
+  filter: blur(40px);
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
+
+.phase3-sound-wave {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 300px;
+  height: 300px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+@media (max-width: 900px) {
+  .phase3-wrapper {
+    padding: 6vh 5vw;
+  }
+
+  .phase3-card {
+    padding: 2rem 2.2rem;
+  }
+
+  .phase3-photo {
+    display: none;
+  }
+
+  .phase3-storm-btn {
+    padding: 1rem 2rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .phase3-card {
+    padding: 1.5rem 1.8rem;
+  }
+
+  .phase3-storm-btn {
+    padding: 0.9rem 1.8rem;
+    gap: 0.7rem;
+  }
+}
+/* ============================================================================
+   PHOTO SHATTER EFFECT
+   ============================================================================ */
+
+   .phase3-photo-shatter-wrapper {
+    position: relative;
+    width: 200px;
+    height: 240px;
+    border-radius: 12px;
+    overflow: visible;
+  }
+  
+  .phase3-photo-shatter-piece {
+    position: absolute;
+    width: 70px;
+    height: 80px;
+    border-radius: 6px;
+    background: radial-gradient(circle at 30% 30%, #e5e7eb, #cbd5e1);
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.6),
+      0 0 20px rgba(148, 163, 184, 0.7);
+    backdrop-filter: blur(4px);
+  }
+  
+  .phase3-photo-piece-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #1e293b, #374151);
+    opacity: 0.9;
+  }  
+  /* ============================================================================
+   PHASE 3 → PHASE 4 TRANSITION (Storm → Sunrise)
+   ============================================================================ */
+
+.phase3-to-4-transition {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+}
+
+.phase3-to-4-transition.active {
+  opacity: 1;
+}
+
+/* Sunrise glow */
+.phase3-sunrise-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 80%, rgba(255,200,120,0.9), transparent 70%),
+    radial-gradient(circle at 50% 80%, rgba(255,150,80,0.8), transparent 80%),
+    linear-gradient(to top, rgba(255,180,100,0.9), transparent);
+  animation: phase3Sunrise 2.2s ease-out forwards;
+}
+
+@keyframes phase3Sunrise {
+  0% { opacity: 0; transform: translateY(10%); }
+  40% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Light waves like after storm */
+.phase3-sunrise-waves {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 40%;
+  background:
+    radial-gradient(circle at 50% 100%, rgba(255,255,255,0.5), transparent 70%);
+  opacity: 0;
+  animation: phase3Waves 2.5s ease-out forwards;
+}
+
+@keyframes phase3Waves {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 0.7; transform: scale(1.4); }
+}
+
+/* Continue button */
+.phase3-continue-btn {
+  margin-top: 2rem;
+  padding: 1rem 2.5rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #fbbf24, #fb923c);
+  color: #1e1b4b;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(251,191,36,0.4);
+  font-size: 0.9rem;
+}
+.phase3-shard {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  cursor: default;
+}
+
+.phase3-shard-img {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: brightness(0.9) contrast(1.1);
+  border-radius: 6px;
+}
+/* ============================================================================
+   PHASE THREE – ROCKET TO SKY TRANSITION
+   ============================================================================ */
+
+   .phase3-rocket-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  
+  .phase3-rocket-sky {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 15%, rgba(255,255,255,0.9), transparent 50%),
+      radial-gradient(circle at 10% 90%, rgba(96,165,250,0.7), transparent 60%),
+      radial-gradient(circle at 90% 80%, rgba(52,211,153,0.6), transparent 60%),
+      linear-gradient(180deg, #0f172a 0%, #1d4ed8 35%, #38bdf8 65%, #e0f2fe 100%);
+    background-size: 100% 200%;
+    mix-blend-mode: normal;
+  }
+  
+  /* Rocket */
+  .phase3-rocket {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .phase3-rocket-body {
+    width: 40px;
+    height: 90px;
+    border-radius: 20px 20px 8px 8px;
+    background:
+      linear-gradient(180deg, #e5e7eb, #f9fafb);
+    box-shadow:
+      0 0 20px rgba(248,250,252,0.9),
+      0 18px 40px rgba(15,23,42,0.6);
+    position: relative;
+  }
+  
+  .phase3-rocket-body::before {
+    content: "";
+    position: absolute;
+    inset: -18px -10px auto;
+    height: 32px;
+    border-radius: 50% 50% 40% 40%;
+    background: linear-gradient(180deg, #38bdf8, #1d4ed8);
+  }
+  
+  .phase3-rocket-window {
+    position: absolute;
+    top: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(148,163,184,0.9);
+    background: radial-gradient(circle at 30% 30%, #e0f2fe, #1d4ed8);
+  }
+  
+  .phase3-rocket-flame {
+    width: 22px;
+    height: 40px;
+    margin-top: -2px;
+    border-radius: 50% 50% 50% 50%;
+    background:
+      radial-gradient(circle at 50% 0%, #fef9c3, transparent 55%),
+      radial-gradient(circle at 50% 60%, #f97316, transparent 80%);
+    filter: blur(3px);
+  }
+  
+  /* Smoke & clouds */
+  
+  .phase3-rocket-smoke-layer {
+    position: absolute;
+    inset: 0;
+  }
+  
+  .phase3-rocket-smoke {
+    position: absolute;
+    bottom: 0;
+    width: 70px;
+    height: 50px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(148,163,184,0.7), transparent 60%);
+    filter: blur(10px);
+  }
+  
+  .phase3-rocket-cloud-layer {
+    position: absolute;
+    inset: 0;
+  }
+  
+  .phase3-rocket-cloud {
+    position: absolute;
+    width: 160px;
+    height: 60px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 50%, rgba(255,255,255,0.95), transparent 60%),
+      radial-gradient(circle at 70% 40%, rgba(248,250,252,0.96), transparent 60%);
+    filter: blur(6px);
+  }
+  
+  .phase3-rocket-flash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.98), transparent 60%);
+    mix-blend-mode: screen;
+  }
+  
+  /* Continue button */
+  
+  .phase3-continue-btn {
+    margin-top: 1.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 2.1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(251,191,36,0.8);
+    background:
+      linear-gradient(135deg, rgba(15,23,42,0.8), rgba(251,191,36,0.9));
+    color: #fffbeb;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow:
+      0 16px 40px rgba(15,23,42,0.9),
+      0 0 30px rgba(251,191,36,0.6);
+  }
+  
+  .phase3-continue-arrow {
+    font-size: 1rem;
+  }
+/* ============================================================================
+   PHASE FOUR – LOVE BLOOM (ULTRA HEAVENLY MODE)
+   Big sun halo, glowing clouds, dense petals, sparkles, rocket beam to PhaseFive
+   ============================================================================ */
+
+   .phase4-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 9vh 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  /* ============================================================================
+     HEAVENLY SKY BACKGROUND
+     ============================================================================ */
+  
+  .phase4-bg {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-background);
+    overflow: hidden;
+  }
+  
+  /* Deep bright sky with subtle star texture */
+  .phase4-bg-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% -10%, rgba(255,255,255,0.95), transparent 55%),
+      radial-gradient(circle at 15% 80%, rgba(186,230,253,0.9), transparent 60%),
+      radial-gradient(circle at 85% 75%, rgba(167,243,208,0.9), transparent 60%),
+      linear-gradient(180deg, #0ea5e9 0%, #38bdf8 20%, #bae6fd 55%, #fef3c7 100%);
+    filter: saturate(1.2) contrast(1.05);
+  }
+  
+  /* tiny star specks */
+  .phase4-bg-gradient::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px),
+      radial-gradient(circle, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 120px 120px, 200px 200px;
+    background-position: 10px 20px, 40px 80px;
+    opacity: 0.45;
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+  
+  /* Massive sun halo */
+  .phase4-bg-halo {
+    position: absolute;
+    left: 50%;
+    top: 26%;
+    width: 90vmin;
+    height: 90vmin;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,249,196,0.9) 25%, transparent 60%),
+      radial-gradient(circle, rgba(254,240,138,0.9) 0%, transparent 70%);
+    filter: blur(35px);
+    box-shadow:
+      0 0 80px rgba(255,255,255,0.9),
+      0 0 160px rgba(254,240,138,0.9);
+  }
+  
+  /* God rays */
+  .phase4-light-ray {
+    position: absolute;
+    left: 50%;
+    top: 28%;
+    width: 3px;
+    height: 55vh;
+    background: linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.7),
+      rgba(255,249,196,0.55),
+      transparent
+    );
+    transform-origin: top center;
+    pointer-events: none;
+    filter: blur(1px);
+    mix-blend-mode: screen;
+  }
+  
+  /* soft extra glow */
+  .phase4-bg-softlight {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 5%, rgba(255,255,255,0.9), transparent 55%),
+      radial-gradient(circle at 20% 70%, rgba(224,242,254,0.8), transparent 60%),
+      radial-gradient(circle at 80% 80%, rgba(209,250,229,0.8), transparent 60%);
+    mix-blend-mode: soft-light;
+    opacity: 0.9;
+  }
+  
+  /* ============================================================================
+     DRIFTING CLOUDS (BIG & DREAMY)
+     ============================================================================ */
+  
+  .phase4-cloud {
+    position: absolute;
+    border-radius: 999px;
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(255,255,255,1), transparent 65%),
+      radial-gradient(ellipse at 70% 50%, rgba(248,250,252,0.98), transparent 65%);
+    filter: blur(10px);
+    opacity: 0.88;
+    pointer-events: none;
+    box-shadow:
+      0 16px 40px rgba(15,23,42,0.18),
+      0 0 50px rgba(255,255,255,0.9);
+  }
+  
+  /* ============================================================================
+     FLOATING PETALS
+     ============================================================================ */
+  
+  .phase4-petals-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+  }
+  
+  .phase4-petal {
+    position: absolute;
+    background: radial-gradient(
+      ellipse at 30% 30%,
+      rgba(251,207,232,1),
+      rgba(244,114,182,0.95)
+    );
+    border-radius: 50% 0 50% 0;
+    filter: blur(0.6px);
+    box-shadow:
+      0 4px 10px rgba(244,114,182,0.45),
+      0 0 18px rgba(251,207,232,0.7);
+  }
+  
+  /* ============================================================================
+     FLOATING MEMORY NOTES
+     ============================================================================ */
+  
+  .phase4-note {
+    position: absolute;
+    padding: 1rem 1.6rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ffffff, #fef9c3);
+    box-shadow:
+      0 18px 40px rgba(15,23,42,0.20),
+      0 6px 16px rgba(15,23,42,0.16),
+      inset 0 1px 0 rgba(255,255,255,0.95);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    max-width: 210px;
+    cursor: pointer;
+    z-index: 20;
+    border: 1px solid rgba(254,243,199,0.8);
+    transform-origin: center;
+  }
+  
+  .phase4-note-title {
+    display: block;
+    font-weight: 600;
+    color: #7c3aed;
+    margin-bottom: 0.3rem;
+    font-size: 0.88rem;
+  }
+  
+  .phase4-note-sub {
+    display: block;
+    color: #6b7280;
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+  
+  /* ============================================================================
+     FLOATING PHOTOS
+     ============================================================================ */
+  
+  .phase4-photo {
+    position: absolute;
+    z-index: 25;
+    cursor: pointer;
+    filter:
+      drop-shadow(0 22px 45px rgba(15,23,42,0.35))
+      drop-shadow(0 0 25px rgba(255,255,255,0.7));
+  }
+  
+  .phase4-photo-frame {
+    background: linear-gradient(145deg, #ffffff, #e5f0ff);
+    border-radius: 14px;
+    padding: 0.85rem;
+    width: 230px;
+    box-shadow:
+      0 24px 60px rgba(15,23,42,0.35),
+      0 10px 26px rgba(15,23,42,0.25),
+      inset 0 1px 0 rgba(255,255,255,0.95);
+  }
+  
+  .phase4-photo-img {
+    display: block;
+    width: 100%;
+    height: 245px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: radial-gradient(circle at 20% 20%, #e0f2fe, #bfdbfe);
+    filter: saturate(1.2) brightness(1.08);
+  }
+  
+  .phase4-photo-caption {
+    margin-top: 0.6rem;
+    text-align: center;
+  }
+  
+  .phase4-photo-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: rgba(15,23,42,0.98);
+    margin-bottom: 0.18rem;
+  }
+  
+  .phase4-photo-note {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    font-style: italic;
+    color: rgba(55,65,81,0.75);
+  }
+  
+  /* ============================================================================
+     MAIN CONTENT
+     ============================================================================ */
+  
+  .phase4-content {
+    position: relative;
+    z-index: var(--z-content);
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .phase4-subheading {
+    color: rgba(14,165,233,0.98);
+  }
+  
+  /* “Grew Back” glowing green */
+  .phase4-heading span {
+    background: linear-gradient(135deg, #22c55e, #4ade80, #bbf7d0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 3px 14px rgba(34,197,94,0.6));
+  }
+  
+  .phase4-card {
+    margin-top: 2.6rem;
+    padding: 3rem 3.4rem;
+    border-radius: 32px;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(129,230,217,0.25), transparent 55%),
+      radial-gradient(circle at 100% 100%, rgba(96,165,250,0.25), transparent 55%),
+      linear-gradient(145deg, rgba(30,64,175,0.98), rgba(30,64,175,0.92));
+    border: 1px solid rgba(191,219,254,0.75);
+    box-shadow:
+      0 32px 90px rgba(15,23,42,0.75),
+      0 14px 40px rgba(15,23,42,0.65),
+      inset 0 1px 0 rgba(255,255,255,0.2);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+  }
+  
+  .phase4-card .chapter-text {
+    font-size: 1.02rem;
+    color: rgba(248,250,252,0.97);
+    line-height: 1.9;
+  }
+  
+  /* ============================================================================
+     LOVE BLOOM BUTTON
+     ============================================================================ */
+  
+  .phase4-bloom-btn {
+    margin-top: 2.6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.95rem;
+    padding: 1.15rem 2.9rem;
+    border-radius: 999px;
+    border: 2px solid rgba(251,113,133,0.85);
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.38), transparent 55%),
+      linear-gradient(135deg, #fb7185, #ec4899, #f97316);
+    color: #fef2f2;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    cursor: pointer;
+    box-shadow:
+      0 26px 70px rgba(236,72,153,0.55),
+      0 10px 30px rgba(15,23,42,0.55),
+      inset 0 1px 0 rgba(255,255,255,0.35);
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .phase4-bloom-btn::before {
+    content: "";
+    position: absolute;
+    inset: -60%;
+    background: conic-gradient(
+      from 0deg,
+      transparent,
+      rgba(255,255,255,0.75),
+      transparent 30%
+    );
+    animation: phase4-bloom-spin 2.8s linear infinite;
+    opacity: 0;
+  }
+  
+  .phase4-bloom-btn:hover::before {
+    opacity: 1;
+  }
+  
+  .phase4-bloom-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    border-color: rgba(254,202,202,1);
+  }
+  
+  .phase4-bloom-heart {
+    font-size: 1.4rem;
+    filter:
+      drop-shadow(0 0 14px rgba(251,113,133,0.9))
+      drop-shadow(0 0 25px rgba(253,164,175,0.9));
+  }
+  
+  @keyframes phase4-bloom-spin {
+    to { transform: rotate(360deg); }
+  }
+  
+  /* ============================================================================
+     CONTINUE JOURNEY BUTTON (to PhaseFive)
+     ============================================================================ */
+  
+  .phase4-continue-btn {
+    margin-top: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.02rem 2.6rem;
+    border-radius: 999px;
+    border: 2px solid rgba(45,212,191,0.85);
+    background:
+      radial-gradient(circle at 10% 10%, rgba(187,247,208,0.45), transparent 55%),
+      linear-gradient(135deg, #22c55e, #10b981, #0f766e);
+    color: #ecfdf5;
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow:
+      0 24px 65px rgba(16,185,129,0.55),
+      0 10px 28px rgba(15,23,42,0.55),
+      inset 0 1px 0 rgba(255,255,255,0.25);
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  
+  .phase4-continue-btn:hover {
+    transform: translateY(-2px) scale(1.01);
+    border-color: rgba(22,163,74,1);
+  }
+  
+  /* ============================================================================
+     QUOTE
+     ============================================================================ */
+  
+  .phase4-quote {
+    margin-top: 3.1rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.9vw, 1.8rem);
+    font-style: italic;
+    line-height: 1.9;
+    color: rgba(15,23,42,0.98);
+    text-shadow:
+      0 3px 20px rgba(255,255,255,0.95),
+      0 6px 40px rgba(255,255,255,0.9);
+  }
+  
+  .phase4-quote em {
+    display: block;
+    margin-top: 0.6rem;
+    color: #16a34a;
+    font-weight: 500;
+  }
+  
+  /* ============================================================================
+     LOVE BLOOM OVERLAY – EXPLOSION
+     ============================================================================ */
+  
+  .phase4-bloom-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    mix-blend-mode: screen;
+  }
+  
+  .phase4-bloom-core {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(255,255,255,1) 0%,
+      rgba(254,202,232,0.95) 30%,
+      rgba(251,113,133,0.9) 55%,
+      transparent 70%
+    );
+    filter: blur(35px);
+  }
+  
+  .phase4-bloom-ring {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 2px solid rgba(251,113,133,0.9);
+    box-shadow:
+      0 0 30px rgba(251,113,133,0.9),
+      0 0 65px rgba(252,165,165,0.9);
+  }
+  
+  /* petals from center */
+  .phase4-bloom-petal {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    background: radial-gradient(
+      circle,
+      rgba(251,207,232,1),
+      rgba(244,114,182,0.9)
+    );
+    border-radius: 50% 0 50% 0;
+    filter: blur(1px);
+  }
+  
+  /* sparkles across the screen */
+  .phase4-bloom-sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, rgba(255,255,255,1), transparent);
+    border-radius: 50%;
+    box-shadow:
+      0 0 9px rgba(255,255,255,0.95),
+      0 0 20px rgba(255,255,255,0.8);
+  }
+  
+  /* ============================================================================
+     JOURNEY TRANSITION – ROCKET BEAM TO PHASE FIVE
+     ============================================================================ */
+  
+  .phase4-journey-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  
+  /* central rocket-like beam */
+  .phase4-journey-beam {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 220px;
+    height: 100%;
+    transform: translateX(-50%);
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255,255,255,1), transparent 60%),
+      linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.95),
+        rgba(254,249,195,0.9),
+        rgba(186,230,253,0.35),
+        transparent 80%
+      );
+    filter: blur(32px);
+    transform-origin: top;
+    mix-blend-mode: screen;
+  }
+  
+  /* clouds sliding sideways as we "shoot up" */
+  .phase4-journey-cloud-left,
+  .phase4-journey-cloud-right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 55%;
+    background: radial-gradient(ellipse at 100% 50%, rgba(255,255,255,0.96), transparent 70%);
+    filter: blur(26px);
+  }
+  
+  .phase4-journey-cloud-left {
+    left: 0;
+  }
+  
+  .phase4-journey-cloud-right {
+    right: 0;
+    background: radial-gradient(ellipse at 0% 50%, rgba(255,255,255,0.96), transparent 70%);
+  }
+  
+  /* petals shooting upward with you */
+  .phase4-journey-petal {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    background: radial-gradient(
+      circle,
+      rgba(251,207,232,0.98),
+      rgba(244,114,182,0.9)
+    );
+    border-radius: 50% 0 50% 0;
+    filter: blur(0.8px);
+  }
+  
+  /* huge flare at peak of ascent */
+  .phase4-journey-flare {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    width: 420px;
+    height: 420px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+      circle,
+      rgba(255,255,255,0.98),
+      rgba(254,249,195,0.8),
+      rgba(224,242,254,0.2),
+      transparent
+    );
+    filter: blur(40px);
+    mix-blend-mode: screen;
+  }
+  
+  /* ============================================================================
+     RESPONSIVE
+     ============================================================================ */
+  
+  @media (max-width: 1024px) {
+    .phase4-note,
+    .phase4-photo {
+      display: none;
+    }
+  }
+  
+  @media (max-width: 900px) {
+    .phase4-wrapper {
+      padding: 7vh 5vw;
+    }
+  
+    .phase4-card {
+      padding: 2.4rem 2.6rem;
+    }
+  
+    .phase4-bloom-btn {
+      padding: 1rem 2.3rem;
+      font-size: 0.86rem;
+    }
+  
+    .phase4-continue-btn {
+      padding: 0.9rem 2.1rem;
+      font-size: 0.8rem;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .phase4-card {
+      padding: 1.9rem 2.1rem;
+    }
+  
+    .phase4-bloom-btn {
+      padding: 0.9rem 2rem;
+    }
+  
+    .phase4-continue-btn {
+      padding: 0.85rem 1.9rem;
+      margin-top: 1.6rem;
+    }
+  }
+  /* ============================================================================
+   NYC SKYLINE TRANSITION – SPIDERMAN-STYLE FLYTHROUGH
+   ============================================================================ */
+
+.nycTransition {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* SKY & STARS */
+
+.nycSky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.nycSkyGradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.35), transparent 55%),
+    radial-gradient(circle at 80% 20%, rgba(147, 51, 234, 0.35), transparent 60%),
+    linear-gradient(180deg, #020617 0%, #020617 35%, #020617 100%);
+}
+
+.nycStarsLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.nycStar {
+  position: absolute;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95), transparent);
+  border-radius: 50%;
+}
+
+/* HORIZON GLOW */
+
+.nycHorizonGlow {
+  position: absolute;
+  left: 50%;
+  bottom: -20vh;
+  width: 120vmax;
+  height: 80vmax;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(248, 250, 252, 0.9), transparent 65%),
+    radial-gradient(circle at 50% 40%, rgba(251, 191, 36, 0.5), transparent 70%),
+    radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.4), transparent 80%);
+  filter: blur(40px);
+  mix-blend-mode: screen;
+}
+
+/* SPEED STREAKS */
+
+.nycSpeedLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nycSpeedStreak {
+  position: absolute;
+  width: 2px;
+  height: 30vh;
+  top: 0;
+  background: linear-gradient(
+    to top,
+    rgba(56, 189, 248, 0),
+    rgba(56, 189, 248, 0.9),
+    rgba(251, 113, 133, 0.8)
+  );
+  filter: blur(1px);
+  transform: rotate(-12deg);
+  opacity: 0.7;
+}
+
+/* BUILDINGS LAYERS */
+
+.nycBuildings {
+  position: absolute;
+  inset: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.nycTower {
+  position: absolute;
+  bottom: 0;
+  width: 40px;
+  border-radius: 8px 8px 0 0;
+  background:
+    linear-gradient(
+      to top,
+      rgba(15, 23, 42, 0.95),
+      rgba(31, 41, 55, 0.9),
+      rgba(15, 23, 42, 0.9)
+    );
+  box-shadow:
+    0 0 20px rgba(15, 23, 42, 0.8),
+    0 12px 40px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+
+/* Windows pattern via background image */
+.nycTower::before {
+  content: "";
+  position: absolute;
+  inset: 8px 4px;
+  background-image:
+    linear-gradient(
+      rgba(248, 250, 252, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(248, 250, 252, 0.15) 1px,
+      transparent 1px
+    );
+  background-size: 6px 8px, 10px 8px;
+  mix-blend-mode: screen;
+}
+
+.nycTower--far {
+  width: 26px;
+  background:
+    linear-gradient(
+      to top,
+      rgba(15, 23, 42, 0.9),
+      rgba(30, 64, 175, 0.9)
+    );
+  opacity: 0.7;
+}
+
+.nycTower--mid {
+  width: 34px;
+  background:
+    linear-gradient(
+      to top,
+      rgba(17, 24, 39, 0.95),
+      rgba(59, 130, 246, 0.85)
+    );
+  box-shadow:
+    0 0 25px rgba(59, 130, 246, 0.5),
+    0 18px 45px rgba(0, 0, 0, 0.9);
+}
+
+.nycTower--near {
+  width: 55px;
+  background:
+    linear-gradient(
+      to top,
+      rgba(15, 23, 42, 1),
+      rgba(59, 130, 246, 0.9),
+      rgba(236, 72, 153, 0.9)
+    );
+  box-shadow:
+    0 0 40px rgba(59, 130, 246, 0.8),
+    0 20px 60px rgba(0, 0, 0, 1);
+}
+
+/* HERO BUILDINGS */
+
+.nycHero {
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.nycHero--empire {
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nycHero-body {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px 12px 0 0;
+  background:
+    linear-gradient(
+      to top,
+      rgba(15, 23, 42, 1),
+      rgba(30, 64, 175, 0.95),
+      rgba(191, 219, 254, 0.95)
+    );
+  box-shadow:
+    0 0 35px rgba(59, 130, 246, 0.8),
+    0 20px 60px rgba(0, 0, 0, 0.9);
+  position: relative;
+  overflow: hidden;
+}
+
+.nycHero-body::before {
+  content: "";
+  position: absolute;
+  inset: 8px 6px;
+  background-image:
+    linear-gradient(
+      rgba(248, 250, 252, 0.18) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(248, 250, 252, 0.22) 1px,
+      transparent 1px
+    );
+  background-size: 7px 10px, 12px 10px;
+  mix-blend-mode: screen;
+}
+
+.nycHero-spire {
+  position: absolute;
+  left: 50%;
+  top: -18vh;
+  width: 10px;
+  height: 18vh;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to top,
+    rgba(191, 219, 254, 0.3),
+    rgba(252, 211, 77, 0.9)
+  );
+  border-radius: 999px;
+  box-shadow:
+    0 0 20px rgba(252, 211, 77, 1),
+    0 0 60px rgba(251, 191, 36, 0.9);
+}
+
+/* LIBERTY-LIKE HERO */
+
+.nycHero--liberty {
+  width: 60px;
+  height: 40vh;
+}
+
+.nycHero-statue {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 80%;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 1),
+    rgba(16, 185, 129, 0.9)
+  );
+  box-shadow:
+    0 0 25px rgba(16, 185, 129, 0.6),
+    0 18px 45px rgba(0, 0, 0, 0.9);
+}
+
+.nycHero-torch {
+  position: absolute;
+  left: 24px;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(251, 191, 36, 1),
+    rgba(248, 113, 113, 0.8),
+    transparent
+  );
+  box-shadow:
+    0 0 25px rgba(251, 191, 36, 1),
+    0 0 60px rgba(251, 146, 60, 0.9);
+}
+
+/* FLARES */
+
+.nycFlare {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.nycFlare--top {
+  left: 50%;
+  top: 0;
+  width: 60vmin;
+  height: 60vmin;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.9),
+    rgba(251, 191, 36, 0.6),
+    transparent
+  );
+  filter: blur(40px);
+}
+
+.nycFlare--side {
+  left: -10%;
+  top: 30%;
+  width: 40vmin;
+  height: 40vmin;
+  background: radial-gradient(
+    circle,
+    rgba(244, 114, 182, 0.7),
+    rgba(56, 189, 248, 0.6),
+    transparent
+  );
+  filter: blur(30px);
+}
+
+/* PENTHOUSE WINDOW */
+
+.nycWindowFrame {
+  position: absolute;
+  left: 50%;
+  top: 35%;
+  transform: translate(-50%, -50%);
+  width: min(420px, 80vw);
+  height: min(260px, 50vh);
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.8));
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 1),
+    0 0 50px rgba(251, 191, 36, 0.6);
+  border: 1px solid rgba(248, 250, 252, 0.4);
+  overflow: hidden;
+}
+
+.nycWindowGlass {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(248, 250, 252, 0.3), transparent 40%),
+    radial-gradient(circle at 80% 100%, rgba(96, 165, 250, 0.4), transparent 60%),
+    linear-gradient(135deg, rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.95));
+  opacity: 0.9;
+}
+
+.nycWindowGlow {
+  position: absolute;
+  inset: 18px;
+  border-radius: 22px;
+  background: radial-gradient(
+    circle at 30% 60%,
+    rgba(254, 243, 199, 0.9),
+    rgba(252, 211, 77, 0.6),
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.8;
+}
+
+/* interior hint – suggestion of a cozy space */
+.nycWindowInteriorHint {
+  position: absolute;
+  inset: 32px 26px 22px 26px;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.3), transparent 40%),
+    linear-gradient(90deg, rgba(248, 250, 252, 0.08), rgba(15, 23, 42, 0.5));
+  box-shadow:
+    inset 0 8px 20px rgba(0, 0, 0, 0.4),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* curtains */
+
+.nycCurtain {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.98),
+    rgba(15, 23, 42, 0.9)
+  );
+  box-shadow: inset 4px 0 10px rgba(0, 0, 0, 0.7);
+}
+
+.nycCurtain--left {
+  left: 0;
+  border-radius: 24px 0 0 24px;
+}
+
+.nycCurtain--right {
+  right: 0;
+  border-radius: 0 24px 24px 0;
+}
+
+/* BLOOM OVERLAY */
+
+.nycBloomOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.nycBloomCore {
+  position: absolute;
+  width: 50vmin;
+  height: 50vmin;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, transparent 50%),
+    radial-gradient(circle, rgba(254, 243, 199, 0.9), transparent 70%);
+  filter: blur(30px);
+  mix-blend-mode: screen;
+}
+
+.nycBloomRing {
+  position: absolute;
+  width: 65vmin;
+  height: 65vmin;
+  border-radius: 50%;
+  border: 3px solid rgba(254, 243, 199, 0.9);
+  box-shadow:
+    0 0 40px rgba(254, 243, 199, 0.9),
+    0 0 80px rgba(255, 255, 255, 0.9);
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+
+@media (max-width: 768px) {
+  .nycTower--near {
+    width: 42px;
+  }
+
+  .nycHero--empire {
+    width: 60px;
+    height: 60vh;
+  }
+
+  .nycWindowFrame {
+    width: 88vw;
+    height: 46vh;
+    border-radius: 22px;
+  }
+
+  .nycWindowInteriorHint {
+    inset: 26px 20px 18px 20px;
+  }
+}
+/* ============================================================================
+   PHASE FIVE – DESTINATION: NEW YORK CITY
+   Cinematic NYC skyline + penthouse
+   ============================================================================ */
+
+   .phase5-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 9vh 6vw 10vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  /* BACKGROUND SKY */
+  
+  .phase5-bg {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-background);
+    overflow: hidden;
+  }
+  
+  .phase5-bg-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 15%, rgba(254, 249, 195, 0.9), transparent 55%),
+      radial-gradient(circle at 15% 70%, rgba(96, 165, 250, 0.35), transparent 50%),
+      radial-gradient(circle at 85% 65%, rgba(236, 72, 153, 0.35), transparent 50%),
+      linear-gradient(180deg, #0f172a 0%, #1e293b 25%, #334155 50%, #f59e0b 80%, #fef9c3 100%);
+    filter: saturate(1.15);
+  }
+  
+  /* STARS */
+  
+  .phase5-stars-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  
+  .phase5-star {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #e5e7eb, transparent);
+  }
+  
+  /* SKYLINE */
+  
+  .phase5-skyline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 40vh;
+    pointer-events: none;
+  }
+  
+  .phase5-building-base {
+    position: absolute;
+    bottom: 0;
+    background: linear-gradient(to top, #020617, #0f172a, #111827);
+    border-radius: 6px 6px 0 0;
+    box-shadow:
+      0 -6px 30px rgba(15, 23, 42, 0.9),
+      0 0 30px rgba(15, 23, 42, 0.8);
+    overflow: hidden;
+  }
+  
+  .phase5-window-dot {
+    position: absolute;
+    width: 3px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, #fed7aa, #f97316);
+  }
+  
+  /* Iconic silhouettes */
+  
+  .phase5-building-icon {
+    position: absolute;
+    bottom: 0;
+    width: 70px;
+    border-radius: 10px 10px 0 0;
+    background: linear-gradient(to top, #020617, #111827, #1e293b);
+    box-shadow:
+      0 -8px 40px rgba(15, 23, 42, 1),
+      0 0 40px rgba(15, 23, 42, 1);
+    overflow: hidden;
+  }
+  
+  .phase5-building-empire {
+    left: 12%;
+    height: 220px;
+  }
+  
+  .phase5-building-tower {
+    right: 10%;
+    height: 260px;
+  }
+  
+  .phase5-building-spire {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    width: 8px;
+    height: 40px;
+    transform: translateX(-50%);
+    background: linear-gradient(to top, #111827, #e5e7eb);
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 -4px 18px rgba(148, 163, 184, 0.6);
+  }
+  
+  .phase5-spire-tall {
+    height: 60px;
+  }
+  
+  /* AIR TRAFFIC */
+  
+  .phase5-air-traffic-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  
+  .phase5-plane {
+    position: absolute;
+    width: 28px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #e5e7eb, #f97316, #ec4899);
+    box-shadow: 0 0 12px rgba(248, 250, 252, 0.9);
+  }
+  
+  /* PENTHOUSE WINDOW */
+  
+  .phase5-window {
+    position: relative;
+    z-index: var(--z-content);
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .phase5-window-inner {
+    width: 100%;
+    border-radius: 32px;
+    padding: 2px;
+    background: radial-gradient(circle at 10% 0%, rgba(248, 250, 252, 0.7), transparent 50%),
+      radial-gradient(circle at 90% 100%, rgba(248, 113, 133, 0.4), transparent 55%),
+      linear-gradient(135deg, rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.9));
+    box-shadow:
+      0 30px 90px rgba(15, 23, 42, 0.9),
+      0 0 60px rgba(15, 23, 42, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .phase5-window-gradient {
+    position: relative;
+    border-radius: 28px;
+    min-height: 340px;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(255, 237, 213, 0.9), transparent 60%),
+      radial-gradient(circle at 85% 80%, rgba(52, 211, 153, 0.6), transparent 60%),
+      radial-gradient(circle at 20% 80%, rgba(129, 140, 248, 0.7), transparent 70%),
+      linear-gradient(135deg, #0f172a 0%, #0f172a 40%, #1e293b 70%, #111827 100%);
+    filter: blur(3px);
+  }
+  
+  /* Interior silhouettes */
+  
+  .phase5-window-shape {
+    position: absolute;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.68);
+    filter: blur(3px);
+    mix-blend-mode: multiply;
+  }
+  
+  .phase5-window-sofa {
+    left: 15%;
+    bottom: 12%;
+    width: 32%;
+    height: 18%;
+    border-radius: 24px;
+  }
+  
+  .phase5-window-lamp {
+    right: 16%;
+    bottom: 16%;
+    width: 10%;
+    height: 30%;
+    border-radius: 999px;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.6), rgba(251, 191, 36, 0.8));
+  }
+  
+  .phase5-window-plant {
+    left: 50%;
+    bottom: 14%;
+    width: 12%;
+    height: 26%;
+    border-radius: 999px;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.7), rgba(34, 197, 94, 0.8));
+  }
+  
+  /* Cursor glow inside window */
+  
+  .phase5-window-cursor-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 260px;
+    height: 260px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(248, 250, 252, 0.6), transparent 60%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    filter: blur(40px);
+  }
+  
+  .phase5-window-sill {
+    width: 72%;
+    height: 26px;
+    margin-top: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #e5e7eb, #f3f4f6, #e5e7eb);
+    box-shadow:
+      0 15px 40px rgba(15, 23, 42, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+  
+  /* FLOATING PHOTOS */
+  
+  .phase5-photo {
+    position: absolute;
+    z-index: var(--z-overlay);
+    filter: drop-shadow(0 25px 60px rgba(0, 0, 0, 0.5));
+  }
+  
+  .phase5-photo-frame {
+    background: linear-gradient(135deg, #ffffff, #f1f5f9);
+    border-radius: 16px;
+    padding: 0.8rem;
+    width: 210px;
+    box-shadow:
+      0 25px 60px rgba(15, 23, 42, 0.7),
+      0 8px 25px rgba(15, 23, 42, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .phase5-photo-img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+    filter: saturate(1.1) contrast(1.05);
+  }
+  
+  .phase5-photo-caption {
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+  
+  .phase5-photo-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(15, 23, 42, 0.95);
+  }
+  
+  .phase5-photo-note {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: rgba(55, 65, 81, 0.7);
+    font-style: italic;
+  }
+  
+  /* Subtle effects overlay */
+  
+  .phase5-photo-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 0 0, rgba(248, 250, 252, 0.5), transparent 55%),
+      radial-gradient(circle at 100% 100%, rgba(254, 249, 195, 0.35), transparent 55%);
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+  }
+  
+  /* CONTENT AREA */
+  
+  .phase5-content {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 4vh 6vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .phase5-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: flex-start;
+    margin-bottom: 2rem;
+  }
+  
+  /* Career tags */
+  
+  .phase5-career-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.9));
+    border: 1px solid rgba(148, 163, 184, 0.7);
+    box-shadow:
+      0 12px 30px rgba(15, 23, 42, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  
+  .phase5-career-icon {
+    font-size: 1.1rem;
+  }
+  
+  .phase5-career-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  
+  .phase5-career-title {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #e5e7eb;
+  }
+  
+  .phase5-career-subtitle {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    color: rgba(156, 163, 175, 0.9);
+  }
+  
+  /* Finance chip */
+  
+  .phase5-finance-chip {
+    margin-left: auto;
+    padding: 0.8rem 1.3rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(22, 163, 74, 0.1), rgba(5, 150, 105, 0.3));
+    border: 1px solid rgba(22, 163, 74, 0.7);
+    box-shadow:
+      0 14px 36px rgba(5, 150, 105, 0.5),
+      inset 0 1px 0 rgba(240, 253, 250, 0.7);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .phase5-finance-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+  
+  .phase5-finance-label {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    color: rgba(209, 250, 229, 0.85);
+  }
+  
+  .phase5-finance-value {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    color: #bbf7d0;
+  }
+  
+  .phase5-finance-pill {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid rgba(187, 247, 208, 0.8);
+    font-size: 0.7rem;
+    color: #ecfdf5;
+  }
+  
+  /* TEXT */
+  
+  .phase5-subheading {
+    color: rgba(96, 165, 250, 0.9);
+  }
+  
+  .phase5-heading span {
+    background: linear-gradient(135deg, #f97316, #ec4899, #22c55e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 4px 20px rgba(248, 113, 133, 0.4));
+  }
+  
+  .phase5-card {
+    position: relative;
+    z-index: 21; /* slightly above floating notes/photos */
+    margin-top: 2.5rem;
+    padding: 2.4rem 2.8rem;
+    border-radius: 26px;
+    background:
+      radial-gradient(circle at 0 0, rgba(248, 250, 252, 0.08), transparent 60%),
+      radial-gradient(circle at 100% 100%, rgba(248, 250, 252, 0.04), transparent 60%),
+      rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    box-shadow:
+      0 26px 80px rgba(15, 23, 42, 0.9),
+      0 10px 30px rgba(15, 23, 42, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+  }
+  
+  .phase5-card .chapter-text {
+    color: rgba(226, 232, 240, 0.95);
+  }
+  
+  /* DESTINATION BUTTON */
+  
+  .phase5-destination-btn {
+    margin-top: 2.2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 2.6rem;
+    border-radius: 999px;
+    border: 2px solid rgba(56, 189, 248, 0.8);
+    background:
+      radial-gradient(circle at 10% 0, rgba(248, 250, 252, 0.3), transparent 55%),
+      linear-gradient(135deg, #0f172a, #1d4ed8, #ec4899, #f97316);
+    color: #f9fafb;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 20px 55px rgba(15, 23, 42, 0.9),
+      0 8px 26px rgba(59, 130, 246, 0.7);
+  }
+  
+  .phase5-destination-glow {
+    position: absolute;
+    inset: -40%;
+    background: conic-gradient(
+      from 0deg,
+      transparent,
+      rgba(248, 250, 252, 0.4),
+      transparent 30%,
+      transparent 60%,
+      rgba(251, 113, 133, 0.4),
+      transparent
+    );
+    opacity: 0.6;
+    mix-blend-mode: screen;
+    animation: phase5-destination-spin 4s linear infinite;
+  }
+  
+  @keyframes phase5-destination-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  .phase5-destination-label {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .phase5-destination-icon {
+    position: relative;
+    z-index: 1;
+    font-size: 1.1rem;
+  }
+  
+  /* DESTINATION OVERLAY */
+  
+  .phase5-destination-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    pointer-events: none;
+  }
+  
+  .phase5-destination-core {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    width: 300px;
+    height: 300px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(248, 250, 252, 0.9), rgba(59, 130, 246, 0.6), transparent 70%);
+    filter: blur(40px);
+    mix-blend-mode: screen;
+  }
+  
+  /* Route mini map */
+  
+  .phase5-route-map {
+    position: absolute;
+    right: 6vw;
+    top: 10vh;
+  }
+  
+  .phase5-route-map-inner {
+    padding: 0.9rem 1.3rem;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.94);
+    border: 1px solid rgba(148, 163, 184, 0.7);
+    box-shadow:
+      0 20px 50px rgba(15, 23, 42, 0.9),
+      0 6px 20px rgba(15, 23, 42, 0.7);
+    max-width: 260px;
+  }
+  
+  .phase5-route-title {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: #e5e7eb;
+    margin-bottom: 0.5rem;
+  }
+  
+  .phase5-route-line {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+  }
+  
+  .phase5-route-dot {
+    font-size: 0.7rem;
+  }
+  
+  .phase5-route-path {
+    flex: 1;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #f97316, #ec4899, #22c55e);
+  }
+  
+  .phase5-route-label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    color: rgba(209, 213, 219, 0.9);
+  }
+  
+  /* QUOTE & CONTINUE */
+  
+  .phase5-quote {
+    margin-top: 2.4rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+    font-style: italic;
+    color: #e5e7eb;
+    text-shadow: 0 2px 18px rgba(15, 23, 42, 0.9);
+  }
+  
+  .phase5-quote em {
+    color: rgba(249, 250, 251, 0.9);
+  }
+  
+  /* Continue button */
+  
+  .phase5-continue-btn {
+    margin-top: 2.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.85rem 2.1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.8);
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(31, 41, 55, 0.95));
+    color: #e5e7eb;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    box-shadow:
+      0 16px 40px rgba(15, 23, 42, 0.9),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  
+  /* RESPONSIVE */
+  
+  @media (max-width: 1024px) {
+    .phase5-window-inner {
+      min-height: 320px;
+    }
+  
+    .phase5-note,
+.phase5-photo {
+  z-index: 5;
+  display: none;
+}
+  
+    .phase5-tags-row {
+      flex-direction: column;
+    }
+  
+    .phase5-finance-chip {
+      margin-left: 0;
+      align-self: flex-start;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .phase5-wrapper {
+      padding: 7vh 4vw 9vh;
+    }
+  
+    .phase5-card {
+      padding: 2rem 2.1rem;
+    }
+  
+    .phase5-window-gradient {
+      min-height: 280px;
+    }
+  
+    .phase5-continue-btn,
+    .phase5-destination-btn {
+      padding-inline: 1.9rem;
+    }
+  
+    .phase5-route-map {
+      right: 4vw;
+      top: 8vh;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .phase5-wrapper {
+      padding: 6vh 4vw 8vh;
+    }
+  
+    .phase5-card {
+      padding: 1.8rem 1.9rem;
+    }
+  
+    .phase5-tags-row {
+      gap: 0.7rem;
+    }
+  
+    .phase5-career-tag {
+      padding: 0.5rem 1rem;
+    }
+  
+    .phase5-continue-btn {
+      margin-top: 1.6rem;
+    }
+  
+    .phase5-route-map-inner {
+      max-width: 220px;
+    }
+  }  
+  /* ============================================================================
+   EPILOGUE – BASE LAYOUT
+   ============================================================================ */
+
+   .epilogue-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 9vh 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #020617;
+  }
+  
+  .epilogue-wrapper--cinematic {
+    /* slightly deeper vignette when poem scene mode is on */
+  }
+  
+  .epilogue-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  
+  /* soft starfield */
+  .epilogue-bg-stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 10% 20%, rgba(248,250,252,0.8), transparent),
+      radial-gradient(1.5px 1.5px at 30% 60%, rgba(148,163,184,0.8), transparent),
+      radial-gradient(1.7px 1.7px at 70% 40%, rgba(226,232,240,0.9), transparent),
+      radial-gradient(2px 2px at 90% 80%, rgba(248,250,252,0.7), transparent);
+    opacity: 0.7;
+    animation: epilogue-star-drift 60s linear infinite;
+  }
+  
+  @keyframes epilogue-star-drift {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-40px, 40px, 0);
+    }
+  }
+  
+  /* center vignette */
+  .epilogue-bg-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(255,255,255,0.5) 0, transparent 40%),
+      radial-gradient(circle at 80% 30%, rgba(148,163,184,0.5) 0, transparent 45%),
+      radial-gradient(circle at 40% 70%, rgba(96,165,250,0.5) 0, transparent 50%),
+      radial-gradient(circle at 70% 80%, rgba(56,189,248,0.5) 0, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(15,23,42,1) 0, #020617 60%, #000 100%);
+    mix-blend-mode: normal;
+    pointer-events: none;
+  }
+  
+  /* ============================================================================
+     EPILOGUE CARD
+     ============================================================================ */
+  
+  .epilogue-card {
+    position: relative;
+    z-index: 5;
+    margin: 0 auto;
+    max-width: 960px;
+    width: 100%;
+    padding: 3rem 3.2rem;
+    border-radius: 30px;
+    border: 1px solid rgba(148,163,184,0.6);
+    background:
+      radial-gradient(circle at 20% 0%, rgba(248,250,252,0.9), transparent 55%),
+      radial-gradient(circle at 80% 100%, rgba(191,219,254,0.85), transparent 55%),
+      linear-gradient(135deg, #020617, #020617);
+    box-shadow:
+      0 30px 80px rgba(15,23,42,0.9),
+      0 0 40px rgba(37,99,235,0.4),
+      inset 0 1px 0 rgba(248,250,252,0.35);
+    backdrop-filter: blur(28px);
+  }
+  
+  .epilogue-header {
+    text-align: center;
+    margin-bottom: 1.8rem;
+  }
+  
+  .epilogue-subheading {
+    font-size: 0.75rem;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: rgba(148,163,184,0.9);
+    margin-bottom: 0.5rem;
+  }
+  
+  .epilogue-heading {
+    font-size: clamp(2rem, 3vw, 2.4rem);
+    font-weight: 300;
+    color: #f9fafb;
+  }
+  
+  /* ============================================================================
+     MEMORY CHIPS
+     ============================================================================ */
+  
+  .epilogue-memory-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: center;
+    margin-bottom: 1.8rem;
+  }
+  
+  .epilogue-memory-chip {
+    padding: 0.55rem 1.3rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border: 1px solid rgba(148,163,184,0.7);
+    background: rgba(15,23,42,0.7);
+    color: rgba(226,232,240,0.95);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease,
+      border-color 0.25s ease, background 0.25s ease;
+  }
+  
+  .epilogue-memory-chip::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  
+  .epilogue-memory-chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(15,23,42,0.8);
+  }
+  
+  .epilogue-memory-chip:hover::before {
+    opacity: 1;
+  }
+  
+  /* themed gradients */
+  .chip-two-worlds {
+    border-color: rgba(34,197,94,0.7);
+    background: linear-gradient(135deg, rgba(16,185,129,0.25), rgba(59,130,246,0.25));
+  }
+  .chip-stormy {
+    border-color: rgba(129,140,248,0.7);
+    background: linear-gradient(135deg, rgba(30,64,175,0.4), rgba(76,81,191,0.5));
+  }
+  .chip-bloom {
+    border-color: rgba(251,113,133,0.8);
+    background: linear-gradient(135deg, rgba(236,72,153,0.6), rgba(251,191,36,0.4));
+  }
+  .chip-nyc {
+    border-color: rgba(56,189,248,0.7);
+    background: linear-gradient(135deg, rgba(15,23,42,0.9), rgba(253,224,71,0.35));
+  }
+  
+  /* ============================================================================
+     REFLECTION TEXT
+     ============================================================================ */
+  
+  .epilogue-text-block {
+    color: rgba(226,232,240,0.96);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    margin-bottom: 1.8rem;
+    transition: opacity 0.4s ease;
+  }
+  
+  .epilogue-text-block--dim {
+    opacity: 0.4;
+  }
+  
+  /* ============================================================================
+     CINEMATIC TOGGLE
+     ============================================================================ */
+  
+  .epilogue-cinematic-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 1.5rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148,163,184,0.7);
+    background: rgba(15,23,42,0.8);
+    color: rgba(226,232,240,0.9);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+  }
+  
+  .epilogue-cinematic-btn:hover {
+    border-color: rgba(251,113,133,0.7);
+    color: rgba(255,241,242,0.95);
+  }
+  
+  .epilogue-cinematic-btn--active {
+    border-color: rgba(251,113,133,0.9);
+    background: radial-gradient(circle at 20% 0%, rgba(236,72,153,0.35), transparent 40%),
+      radial-gradient(circle at 80% 100%, rgba(251,191,36,0.35), transparent 40%),
+      rgba(15,23,42,0.95);
+    box-shadow: 0 0 28px rgba(236,72,153,0.6);
+  }
+  
+  .epilogue-cinematic-icon {
+    font-size: 1rem;
+  }
+  
+  /* ============================================================================
+     POEM AREA
+     ============================================================================ */
+  
+  .epilogue-poem-wrapper {
+    position: relative;
+    padding: 1.8rem 2rem;
+    border-radius: 18px;
+    border: 1px solid rgba(71,85,105,0.8);
+    background: radial-gradient(circle at 20% 0%, rgba(248,250,252,0.2), transparent 55%),
+      rgba(15,23,42,0.94);
+    box-shadow: 0 18px 45px rgba(15,23,42,0.9);
+    overflow: hidden;
+  }
+  
+  .epilogue-poem-wrapper--active {
+    box-shadow: 0 0 40px rgba(59,130,246,0.6);
+  }
+  
+  /* spotlight behind poem */
+  .epilogue-poem-spotlight {
+    position: absolute;
+    inset: -40%;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(248,250,252,0.12), transparent 55%),
+      radial-gradient(circle at 50% 50%, rgba(15,23,42,0.8), rgba(15,23,42,1));
+    pointer-events: none;
+  }
+  
+  /* cursor-follow halo */
+  .epilogue-poem-cursor-halo {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(248,250,252,0.18), transparent 65%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+  
+  .epilogue-poem {
+    position: relative;
+    z-index: 2;
+  }
+  
+  .epilogue-poem-line {
+    font-size: 0.98rem;
+    line-height: 1.8;
+    color: rgba(226,232,240,0.98);
+    margin: 0.15rem 0;
+  }
+  
+  .epilogue-poem-line--highlight-soft {
+    color: #e0f2fe;
+    font-weight: 500;
+  }
+  
+  .epilogue-poem-line--highlight-strong {
+    color: #e0f2fe;
+    font-weight: 600;
+    text-shadow:
+      0 0 16px rgba(56,189,248,0.65),
+      0 0 30px rgba(56,189,248,0.45);
+  }
+  
+  /* ============================================================================
+     EPILOGUE FOOTER
+     ============================================================================ */
+  
+  .epilogue-footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(226,232,240,0.9);
+  }
+  
+  .epilogue-surprise-btn {
+    margin-top: 1.6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 2.2rem;
+    border-radius: 999px;
+    border: 1px solid rgba(251,191,36,0.8);
+    background: linear-gradient(135deg, rgba(251,191,36,0.85), rgba(236,72,153,0.9));
+    color: #111827;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 18px 45px rgba(251,191,36,0.8);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  
+  .epilogue-surprise-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 24px 60px rgba(251,191,36,0.95);
+  }
+  
+  .epilogue-surprise-emoji {
+    font-size: 1rem;
+  }
+  
+  /* ============================================================================
+     MEMORY OVERLAY BASE
+     ============================================================================ */
+  
+  .epilogue-memory-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+  
+  /* TWO DIFFERENT WORLDS */
+  
+  .epilogue-memory-split {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+  }
+  
+  .epilogue-memory-split-left {
+    left: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(254,252,232,0.7),
+      rgba(187,247,208,0.6),
+      rgba(110,231,183,0.6)
+    );
+  }
+  
+  .epilogue-memory-split-right {
+    right: 0;
+    background: linear-gradient(
+      225deg,
+      rgba(15,23,42,0.95),
+      rgba(30,64,175,0.9),
+      rgba(251,146,60,0.6)
+    );
+  }
+  
+  /* leafy silhouettes */
+  .epilogue-memory-garden-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: -40px;
+    width: 55%;
+    background-image: radial-gradient(circle at 20% 20%, rgba(34,197,94,0.4), transparent 55%),
+      radial-gradient(circle at 40% 70%, rgba(45,212,191,0.4), transparent 55%);
+    mix-blend-mode: soft-light;
+  }
+  
+  /* city silhouettes */
+  .epilogue-memory-city-layer {
+    position: absolute;
+    right: 0;
+    bottom: -20px;
+    width: 55%;
+    height: 60%;
+    background-image: linear-gradient(to top, rgba(15,23,42,0.95), transparent),
+      linear-gradient(to top, rgba(37,99,235,0.9), transparent);
+    clip-path: polygon(0 100%, 0 40%, 10% 55%, 19% 35%, 30% 60%, 40% 30%, 52% 65%, 64% 38%, 76% 70%, 88% 45%, 100% 65%, 100% 100%);
+    opacity: 0.7;
+  }
+  
+  /* dual card glow */
+  .epilogue-memory-card-glow-two {
+    position: absolute;
+    inset: 20% 15%;
+    border-radius: 32px;
+    border: 3px solid transparent;
+    background:
+      linear-gradient(90deg, rgba(34,197,94,0.9), rgba(59,130,246,0.9)) border-box;
+    mix-blend-mode: screen;
+  }
+  
+  /* STORMY NIGHTS */
+  
+  .epilogue-memory-storm-dim {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(148,163,184,0.15), transparent 55%),
+      linear-gradient(to bottom, rgba(15,23,42,0.9), rgba(15,23,42,1));
+  }
+  
+  /* rain lines */
+  .epilogue-memory-rain {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  
+  .epilogue-memory-raindrop {
+    position: absolute;
+    top: -10%;
+    width: 1px;
+    height: 28vh;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(148,163,184,0.9),
+      transparent
+    );
+    opacity: 0.8;
+    transform: rotate(-12deg);
+    animation: epilogue-rain-drop 1.4s linear infinite;
+  }
+  
+  @keyframes epilogue-rain-drop {
+    from {
+      transform: translate3d(0,0,0) rotate(-12deg);
+    }
+    to {
+      transform: translate3d(-80px,120%,0) rotate(-12deg);
+    }
+  }
+  
+  /* lightning flash */
+  .epilogue-memory-light-flash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(248,250,252,0.85), transparent 60%);
+    mix-blend-mode: screen;
+    filter: blur(16px);
+  }
+  
+  /* soundwave */
+  .epilogue-memory-soundwave {
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    bottom: 18%;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(96,165,250,0.9),
+      rgba(236,72,153,0.9),
+      transparent
+    );
+    transform-origin: center;
+  }
+  
+  /* LOVE BLOOM */
+  
+  .epilogue-memory-bloom-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 420px;
+    height: 420px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(251,207,232,0.95), transparent 55%);
+    filter: blur(28px);
+    mix-blend-mode: screen;
+  }
+  
+  .epilogue-memory-bloom-petal {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 50% 0 50% 0;
+    background: radial-gradient(circle at 30% 30%, rgba(254,205,211,0.95), rgba(251,113,133,0.8));
+    filter: blur(0.7px);
+  }
+  
+  .epilogue-memory-bloom-heart {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 460px;
+    height: 420px;
+    transform: translate(-50%, -50%) rotate(-4deg);
+    background: radial-gradient(circle at 30% 30%, rgba(251,207,232,0.7), transparent 70%);
+    clip-path: path("M230 80 C 210 20, 120 10, 115 80 C 110 140, 230 220, 230 260 C 230 220, 350 140, 345 80 C 340 10, 250 20, 230 80 Z");
+    mix-blend-mode: screen;
+  }
+  
+  /* NYC WINDOWS */
+  
+  .epilogue-memory-nyc-skyline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4%;
+    height: 26%;
+    overflow: hidden;
+  }
+  
+  .epilogue-memory-nyc-building {
+    position: absolute;
+    bottom: 0;
+    width: 28px;
+    border-radius: 6px 6px 0 0;
+    background: linear-gradient(to top, rgba(15,23,42,0.95), rgba(37,99,235,0.8), rgba(191,219,254,0.7));
+    box-shadow:
+      0 -6px 20px rgba(59,130,246,0.4),
+      0 8px 20px rgba(15,23,42,0.8);
+  }
+  
+  .epilogue-memory-nyc-windows {
+    position: absolute;
+    inset: 18% 20% 12%;
+    opacity: 0.9;
+    background-image:
+      radial-gradient(1.5px 1.5px at 0 0, rgba(248,250,252,0.95), transparent),
+      radial-gradient(1.5px 1.5px at 50% 40%, rgba(248,250,252,0.85), transparent);
+    background-size: 12px 16px;
+  }
+  
+  .epilogue-memory-nyc-trails {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  
+  .epilogue-memory-nyc-trail {
+    position: absolute;
+    top: 68%;
+    width: 22%;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(to right, transparent, rgba(248,250,252,0.9), transparent);
+    filter: blur(2px);
+  }
+  
+  .epilogue-memory-nyc-window-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 15%;
+    width: 40px;
+    height: 32px;
+    transform: translateX(-50%);
+    border-radius: 6px;
+    border: 2px solid rgba(248,250,252,0.9);
+    box-shadow: 0 0 18px rgba(251,191,36,0.9);
+    background: linear-gradient(to bottom, rgba(251,191,36,0.9), rgba(250,250,250,0.9));
+  }
+  
+  /* ============================================================================
+     BIRTHDAY OVERLAY
+     ============================================================================ */
+  
+     .birthday-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 12000;
+      display: flex;
+      align-items: center;
+      justify-content: center; /* center base coordinate */
+    }
+  
+  /* backdrop */
+  .birthday-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #020617, #020617, #000);
+  }
+  
+  .birthday-bg-stars {
+    position: absolute;
+    inset: 0;
+    opacity: 0.7;
+    background-image:
+      radial-gradient(circle, rgba(248,250,252,0.9) 1px, transparent 1px),
+      radial-gradient(circle, rgba(148,163,184,0.6) 1px, transparent 1px);
+    background-size: 120px 120px, 220px 220px;
+    animation: birthday-stars-move 40s linear infinite;
+  }
+  
+  @keyframes birthday-stars-move {
+    from {
+      transform: translate3d(80px,-80px,0);
+    }
+    to {
+      transform: translate3d(0,0,0);
+    }
+  }
+  
+  .birthday-bg-gradient {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(248,250,252,0.1), transparent 55%),
+      linear-gradient(to bottom, transparent, rgba(15,23,42,0.9));
+  }
+  
+  /* wake pulse */
+  .birthday-wake-pulse {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 260vmin;
+    height: 260vmin;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,114,182,0.8), transparent 60%);
+    mix-blend-mode: screen;
+    filter: blur(40px);
+  }
+  
+  /* scene 1 – name */
+  
+  .birthday-name-scene {
+    position: relative;
+    z-index: 2;
+    max-width: 640px;
+    padding: 0 3rem;
+    text-align: center;
+  }
+  
+  .birthday-tagline {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: rgba(148,163,184,0.95);
+    margin-bottom: 0.6rem;
+  }
+  
+  .birthday-name {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #f9fafb;
+    margin-bottom: 0.4rem;
+  }
+  
+  .birthday-subtitle {
+    font-size: 0.95rem;
+    color: rgba(203,213,225,0.9);
+  }
+  
+  .birthday-name-halo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 52vmin;
+    height: 52vmin;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,114,182,0.7), rgba(251,191,36,0.4), transparent 70%);
+    filter: blur(40px);
+    mix-blend-mode: screen;
+  }
+  
+  /* scene 2 – timeline */
+  
+  .birthday-timeline {
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    width: min(980px, 90vw);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  
+  .birthday-timeline-line {
+    position: relative;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      rgba(148,163,184,0.1),
+      rgba(251,191,36,0.9),
+      rgba(56,189,248,0.8),
+      rgba(148,163,184,0.1)
+    );
+    box-shadow: 0 0 20px rgba(251,191,36,0.6);
+  }
+  
+  .birthday-timeline-mark {
+    position: absolute;
+    bottom: 0;
+    transform: translateY(-50%);
+  }
+  
+  .birthday-timeline-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: radial-gradient(circle, #f97316, #fbbf24);
+    box-shadow: 0 0 15px rgba(251,191,36,0.9);
+    margin-bottom: 4px;
+  }
+  
+  .birthday-timeline-age {
+    display: block;
+    font-size: 0.7rem;
+    text-align: center;
+    color: rgba(226,232,240,0.95);
+    margin-bottom: 8px;
+  }
+  
+  .birthday-timeline-card {
+    width: 176px;
+    padding: 0.7rem 0.8rem 0.9rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(15,23,42,0.96), rgba(30,64,175,0.98));
+    border: 1px solid rgba(191,219,254,0.6);
+    box-shadow: 0 20px 40px rgba(15,23,42,0.9);
+  }
+  
+  .birthday-timeline-card.card-top {
+    margin-bottom: 3.5rem;
+  }
+  
+  .birthday-timeline-card.card-bottom {
+    margin-top: 3.5rem;
+  }
+  
+  .birthday-timeline-photo {
+    width: 100%;
+    height: 110px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e5e7eb, #cbd5f5);
+    margin-bottom: 0.35rem;
+  }
+  
+  .birthday-timeline-caption {
+    font-size: 0.7rem;
+    color: rgba(249,250,251,0.97);
+    line-height: 1.4;
+  }
+  
+  /* scene 3 – main title */
+  
+  .birthday-main-title {
+    position: absolute;
+    top: 16%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+    z-index: 3;
+  }
+  
+  .birthday-main-heading {
+    font-size: clamp(2.4rem, 4vw, 3rem);
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fef9c3;
+    margin-bottom: 0.2rem;
+    text-shadow:
+      0 0 30px rgba(251,191,36,0.7),
+      0 0 60px rgba(252,165,165,0.5);
+  }
+  
+  .birthday-main-heading .superscript {
+    font-size: 0.6em;
+  }
+  
+  .birthday-main-name {
+    font-size: 0.9rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(226,232,240,0.95);
+    margin-bottom: 0.25rem;
+  }
+  
+  .birthday-main-line {
+    font-size: 0.8rem;
+    color: rgba(203,213,225,0.95);
+  }
+  
+  .birthday-main-rays {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 420px;
+    height: 420px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      rgba(248,250,252,0.1),
+      rgba(251,191,36,0.4),
+      rgba(236,72,153,0.3),
+      transparent
+    );
+    filter: blur(24px);
+    mix-blend-mode: screen;
+  }
+  
+  /* confetti */
+  
+  .birthday-confetti-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  
+  .birthday-confetti-piece {
+    position: absolute;
+    width: 6px;
+    height: 14px;
+    border-radius: 4px;
+    background: linear-gradient(to bottom, #f97316, #ec4899, #8b5cf6);
+    opacity: 0.8;
+  }
+  
+  /* scene 4 – collage */
+  
+  .birthday-collage {
+    position: absolute;
+    left: 50%;
+    bottom: 14%;
+    z-index: 3;
+    transform: translateX(-50%);
+    max-width: 960px;
+    width: 90vw;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border-radius: 26px;
+    background: linear-gradient(135deg, rgba(15,23,42,0.96), rgba(30,64,175,0.96));
+    box-shadow: 0 24px 80px rgba(15,23,42,0.95);
+  }
+  
+  .birthday-collage-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0.4rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #e5e7eb, #cbd5e1);
+    box-shadow: 0 18px 40px rgba(15,23,42,0.85);
+  }
+  
+  .birthday-collage-card.tall {
+    grid-row: span 2;
+  }
+  
+  .birthday-collage-card.wide {
+    grid-column: span 2;
+  }
+  
+  .birthday-collage-photo {
+    flex: 1;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f9fafb, #d1d5db);
+    margin-bottom: 0.3rem;
+  }
+  
+  .birthday-collage-caption {
+    font-size: 0.72rem;
+    color: rgba(15,23,42,0.88);
+    background: rgba(248,250,252,0.96);
+    border-radius: 10px;
+    padding: 0.3rem 0.5rem;
+  }
+  
+  /* scene 5 – final note */
+  
+  .birthday-final-note {
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    z-index: 4;
+    transform: translateX(-50%);
+    max-width: 520px;
+    padding: 1.1rem 1.75rem 1rem;
+    border-radius: 18px;
+    background: rgba(15,23,42,0.9);
+    border: 1px solid rgba(148,163,184,0.8);
+    box-shadow: 0 18px 60px rgba(15,23,42,0.95);
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(226,232,240,0.96);
+    line-height: 1.7;
+  }
+  
+  .birthday-back-btn {
+    margin-top: 0.9rem;
+    padding: 0.55rem 1.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(251,191,36,0.8);
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #111827;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(251,191,36,0.6);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .birthday-back-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 40px rgba(251,191,36,0.8);
+  }
+  
+  /* ============================================================================
+     RESPONSIVE
+     ============================================================================ */
+  
+  @media (max-width: 900px) {
+    .epilogue-card {
+      padding: 2.3rem 1.9rem;
+    }
+  
+    .birthday-collage {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .epilogue-wrapper {
+      padding: 6vh 4vw;
+    }
+  
+    .epilogue-card {
+      padding: 2rem 1.5rem;
+    }
+  
+    .epilogue-memory-row {
+      justify-content: center;
+    }
+  
+    .birthday-collage {
+      grid-template-columns: 1fr 1fr;
+      bottom: 7%;
+    }
+  
+    .birthday-main-title {
+      top: 12%;
+    }
+  }  

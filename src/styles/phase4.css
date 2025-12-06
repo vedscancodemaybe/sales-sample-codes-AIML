@@ -1,0 +1,517 @@
+/* ============================================================================
+   PHASE FOUR — LOVE BLOOM (Heaven Sky Theme)
+   Soft clouds, sun halo, parallax light, drifting petals, gentle atmosphere
+   ============================================================================ */
+
+   .phase4-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 9vh 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  /* ============================================================================
+     HEAVEN SKY BACKGROUND
+     ============================================================================ */
+  
+  .phase4-bg {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-background);
+    overflow: hidden;
+  }
+  
+  /* Gradient sky base */
+  .phase4-bg-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 18%, rgba(255,255,255,0.95), transparent 45%),
+      radial-gradient(circle at 20% 75%, rgba(186,230,253,0.6), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(165,243,252,0.5), transparent 50%),
+      linear-gradient(180deg, #7dd3fc 0%, #bae6fd 30%, #e0f2fe 60%, #fef9c3 100%);
+    filter: saturate(1.05);
+  }
+  
+  /* Parallax Sun Halo */
+  .phase4-bg-halo {
+    position: absolute;
+    left: 50%;
+    top: 28%;
+    width: 80vmin;
+    height: 80vmin;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(255,255,255,0.8) 0%,
+      rgba(254,243,199,0.6) 30%,
+      rgba(186,230,253,0.25) 60%,
+      transparent 80%
+    );
+    filter: blur(35px);
+    box-shadow:
+      0 0 90px rgba(255,255,255,0.9),
+      0 0 160px rgba(254,243,199,0.5);
+  }
+  
+  /* Light rays around the halo */
+  .phase4-light-ray {
+    position: absolute;
+    left: 50%;
+    top: 28%;
+    width: 2px;
+    height: 45vh;
+    background: linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.4),
+      rgba(254,243,199,0.2),
+      transparent
+    );
+    transform-origin: top center;
+    pointer-events: none;
+    opacity: 0.25;
+  }
+  
+  /* Soft ambient light to smooth colors */
+  .phase4-bg-softlight {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 15%, rgba(255,255,255,0.65), transparent 55%),
+      radial-gradient(circle at 35% 65%, rgba(224,242,254,0.3), transparent 65%);
+    mix-blend-mode: soft-light;
+    opacity: 0.8;
+  }
+  
+  /* ============================================================================
+     CLOUDS — drifting across horizon
+     ============================================================================ */
+  
+  .phase4-cloud {
+    position: absolute;
+    border-radius: 999px;
+    background:
+      radial-gradient(ellipse at 40% 50%, rgba(255,255,255,0.9), transparent 60%),
+      radial-gradient(ellipse at 60% 50%, rgba(248,250,252,0.85), transparent 65%);
+    filter: blur(8px);
+    opacity: 0.7;
+    pointer-events: none;
+    box-shadow: 0 4px 24px rgba(255,255,255,0.25);
+  }
+  
+  /* ============================================================================
+     FLOATING PETALS
+     ============================================================================ */
+  
+  .phase4-petals-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  
+  .phase4-petal {
+    position: absolute;
+    background: radial-gradient(
+      ellipse at 30% 30%,
+      rgba(251,207,232,0.9),
+      rgba(252,165,165,0.8)
+    );
+    border-radius: 50% 0 50% 0;
+    filter: blur(1px);
+    box-shadow: 0 2px 8px rgba(251,113,133,0.3);
+  }
+  
+  /* ============================================================================
+     FLOATING MEMORY NOTES
+     ============================================================================ */
+  
+  .phase4-note {
+    position: absolute;
+    padding: 1rem 1.4rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffffff, #fef3c7);
+    box-shadow:
+      0 18px 38px rgba(0,0,0,0.12),
+      0 4px 15px rgba(0,0,0,0.08),
+      inset 0 1px 0 rgba(255,255,255,0.9);
+    border: 1px solid rgba(254,243,199,0.4);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    max-width: 200px;
+    cursor: pointer;
+    z-index: 20;
+    transition: 0.3s ease;
+  }
+  
+  .phase4-note-title {
+    display: block;
+    font-weight: 600;
+    color: #7c3aed;
+    margin-bottom: 0.25rem;
+    font-size: 0.85rem;
+  }
+  
+  .phase4-note-sub {
+    display: block;
+    color: #52525b;
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+  
+  /* ============================================================================
+     FLOATING PHOTOS — with orbit animation
+     ============================================================================ */
+  
+  .phase4-photo {
+    position: absolute;
+    z-index: 25;
+    cursor: pointer;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.12));
+  }
+  
+  .phase4-photo-frame {
+    background: linear-gradient(145deg, #ffffff, #f1f5f9);
+    border-radius: 12px;
+    padding: 0.8rem;
+    width: 225px;
+    box-shadow:
+      0 20px 50px rgba(0,0,0,0.15),
+      0 8px 20px rgba(0,0,0,0.08),
+      inset 0 1px 0 rgba(255,255,255,0.9);
+  }
+  
+  .phase4-photo-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+  }
+  
+  .phase4-photo-caption {
+    margin-top: 0.6rem;
+    text-align: center;
+  }
+  
+  .phase4-photo-label {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(15,23,42,0.95);
+  }
+  
+  .phase4-photo-note {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: rgba(15,23,42,0.6);
+    font-style: italic;
+  }
+  
+  /* ============================================================================
+     MAIN CONTENT CARD
+     ============================================================================ */
+  
+  .phase4-content {
+    position: relative;
+    z-index: var(--z-content);
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .phase4-subheading {
+    color: rgba(14,165,233,0.85);
+  }
+  
+  .phase4-heading span {
+    background: linear-gradient(135deg, #0f172a, #16a34a, #22c55e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 12px rgba(34,197,94,0.25));
+  }
+  
+  .phase4-card {
+    margin-top: 2.4rem;
+    padding: 2.8rem 3rem;
+    border-radius: 28px;
+    background:
+      linear-gradient(135deg, rgba(30,58,138,0.8), rgba(30,64,175,0.9)),
+      rgba(15,23,42,0.9);
+    border: 1px solid rgba(186,230,253,0.4);
+    backdrop-filter: blur(35px);
+    -webkit-backdrop-filter: blur(35px);
+    box-shadow:
+      0 28px 80px rgba(15,23,42,0.55),
+      0 12px 38px rgba(0,0,0,0.28),
+      inset 0 1px 0 rgba(255,255,255,0.18);
+  }
+  
+  .phase4-card .chapter-text {
+    font-size: 1rem;
+    color: rgba(248,250,252,0.95);
+    line-height: 1.85;
+  }
+  
+  /* ============================================================================
+     LOVE BLOOM BUTTON
+     ============================================================================ */
+  
+  .phase4-bloom-btn {
+    margin-top: 2.4rem;
+    padding: 1.1rem 2.8rem;
+    border-radius: 999px;
+    border: 2px solid rgba(251,113,133,0.6);
+    background:
+      radial-gradient(circle at 20% 25%, rgba(254,243,199,0.25), transparent 60%),
+      linear-gradient(135deg, #f97316, #ec4899, #fb7185);
+    color: #fff1f2;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 22px 45px rgba(236,72,153,0.4),
+      0 8px 24px rgba(0,0,0,0.25);
+    transition: 0.4s cubic-bezier(0.19,1,0.22,1);
+  }
+  
+  .phase4-bloom-btn::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(
+      from 0deg,
+      transparent,
+      rgba(255,255,255,0.4),
+      transparent 25%
+    );
+    animation: phase4-bloom-spin 3.4s linear infinite;
+    opacity: 0;
+  }
+  
+  .phase4-bloom-btn:hover::before {
+    opacity: 1;
+  }
+  
+  @keyframes phase4-bloom-spin {
+    to { transform: rotate(360deg); }
+  }
+  
+  .phase4-bloom-heart {
+    font-size: 1.3rem;
+    filter: drop-shadow(0 0 8px rgba(251,113,133,0.6));
+  }
+  
+  /* ============================================================================
+     CONTINUE JOURNEY BUTTON (rocket launch)
+     ============================================================================ */
+  
+  .phase4-continue-btn {
+    margin-top: 2rem;
+    padding: 1rem 2.4rem;
+    border-radius: 999px;
+    border: 2px solid rgba(34,197,94,0.6);
+    background: linear-gradient(135deg, #065f46, #16a34a, #22c55e);
+    color: #ecfdf5;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    box-shadow:
+      0 20px 50px rgba(34,197,94,0.45),
+      0 8px 20px rgba(0,0,0,0.25);
+    transition: 0.3s ease;
+  }
+  
+  /* ============================================================================
+     QUOTE
+     ============================================================================ */
+  
+  .phase4-quote {
+    margin-top: 3rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.8vw, 1.7rem);
+    font-style: italic;
+    color: rgba(15,23,42,0.92);
+    text-shadow: 0 2px 14px rgba(255,255,255,0.7);
+    line-height: 1.8;
+  }
+  
+  .phase4-quote em {
+    display: block;
+    margin-top: 0.3rem;
+    color: #16a34a;
+    font-weight: 500;
+  }
+  
+  /* ============================================================================
+     BLOOM OVERLAY (Explosion Effect)
+     ============================================================================ */
+  
+  .phase4-bloom-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .phase4-bloom-core {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(251,207,232,1),
+      rgba(251,113,133,0.85),
+      transparent
+    );
+    filter: blur(30px);
+  }
+  
+  .phase4-bloom-ring {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 2px solid rgba(251,113,133,0.6);
+    box-shadow: 0 0 30px rgba(251,113,133,0.4);
+  }
+  
+  .phase4-bloom-petal {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50% 0 50% 0;
+    background: radial-gradient(
+      circle,
+      rgba(251,207,232,0.9),
+      rgba(252,165,165,0.75)
+    );
+    filter: blur(1px);
+  }
+  
+  .phase4-bloom-sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, white, transparent);
+    border-radius: 50%;
+    filter: drop-shadow(0 0 10px white);
+  }
+  
+  /* ============================================================================
+     ROCKET-LAUNCH TRANSITION TO PHASE FIVE
+     ============================================================================ */
+  
+  .phase4-journey-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9000;
+  }
+  
+  /* Rocket flame beam */
+  .phase4-journey-beam {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 200px;
+    height: 100%;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.8),
+      rgba(254,243,199,0.6),
+      transparent 70%
+    );
+    filter: blur(35px);
+  }
+  
+  /* Clouds pulling apart */
+  .phase4-journey-cloud-left,
+  .phase4-journey-cloud-right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    filter: blur(25px);
+  }
+  
+  .phase4-journey-cloud-left {
+    left: 0;
+    background: linear-gradient(to right, rgba(255,255,255,0.9), transparent);
+  }
+  
+  .phase4-journey-cloud-right {
+    right: 0;
+    background: linear-gradient(to left, rgba(255,255,255,0.9), transparent);
+  }
+  
+  /* Ascending petals */
+  .phase4-journey-petal {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(
+      circle,
+      rgba(251,207,232,0.9),
+      rgba(252,165,165,0.75)
+    );
+    border-radius: 50% 0 50% 0;
+    filter: blur(0.8px);
+  }
+  
+  /* Lens flare at the break */
+  .phase4-journey-flare {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 420px;
+    height: 420px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+      circle,
+      rgba(255,255,255,0.9),
+      rgba(254,243,199,0.5),
+      transparent
+    );
+    filter: blur(45px);
+  }
+  
+  /* ============================================================================
+     RESPONSIVE
+     ============================================================================ */
+  
+  @media (max-width: 1040px) {
+    .phase4-photo,
+    .phase4-note {
+      display: none;
+    }
+  }
+  
+  @media (max-width: 700px) {
+    .phase4-wrapper {
+      padding: 6vh 4vw;
+    }
+  }
+  
